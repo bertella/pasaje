@@ -47,9 +47,9 @@ export function LocationMapSection() {
         <div className="mt-8 grid grid-cols-1 gap-6 lg:grid-cols-12 items-stretch">
           <div className="lg:col-span-5 flex flex-col justify-between gap-5 rounded-xl border border-[#E2E0DA] bg-white p-6">
             <div>
-              <span className="block text-xs font-semibold tracking-[0.14em] uppercase text-[#C2451F]">
+              <h3 className="block text-xs font-semibold tracking-[0.14em] uppercase text-[#C2451F]">
                 Puntos de referencia a pie
-              </span>
+              </h3>
 
               <div className="mt-4 flex flex-col divide-y divide-[#E2E0DA] border-t border-b border-[#E2E0DA]">
                 {LANDMARK_QUERIES.map((item) => (

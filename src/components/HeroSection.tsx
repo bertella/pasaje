@@ -1,13 +1,14 @@
 import {useState} from 'react';
-import {ArrowRight} from 'lucide-react';
-import {ASSET_IMAGES, ASSET_INFO} from '../data/assetData';
+import {ArrowRight, Calendar, FileText, MessageCircle} from 'lucide-react';
+import {ASSET_IMAGES, ASSET_INFO, getWhatsAppUrl} from '../data/assetData';
 import {trackEvent} from '../utils/analytics';
+import type {FinancingTopic} from './FinancingContactSection';
 
 interface HeroSectionProps {
-  onRequestFinancing: () => void;
+  onRequestAction: (topic: FinancingTopic) => void;
 }
 
-export function HeroSection({onRequestFinancing}: HeroSectionProps) {
+export function HeroSection({onRequestAction}: HeroSectionProps) {
   const [imageFailed, setImageFailed] = useState(false);
 
   return (
@@ -21,6 +22,9 @@ export function HeroSection({onRequestFinancing}: HeroSectionProps) {
             src={ASSET_IMAGES.fachada}
             alt=""
             aria-hidden="true"
+            width={ASSET_IMAGES.fachadaWidth}
+            height={ASSET_IMAGES.fachadaHeight}
+            decoding="async"
             referrerPolicy="no-referrer"
             className="pointer-events-none absolute inset-0 h-full w-full scale-110 object-cover object-center opacity-40 blur-2xl"
           />
@@ -28,7 +32,11 @@ export function HeroSection({onRequestFinancing}: HeroSectionProps) {
           <div className="pointer-events-none absolute inset-x-0 top-14 bottom-10 flex items-start justify-center lg:inset-y-0 lg:right-0 lg:left-auto lg:w-[58%] lg:items-end lg:justify-end lg:pt-16 lg:bottom-0">
             <img
               src={ASSET_IMAGES.fachada}
-              alt="Fotografía real de la fachada del edificio en Bv. San Juan al 600, Córdoba"
+              alt="Fachada del edificio completo en venta en bloque en Bv. San Juan 600, Córdoba Capital"
+              width={ASSET_IMAGES.fachadaWidth}
+              height={ASSET_IMAGES.fachadaHeight}
+              fetchPriority="high"
+              decoding="async"
               referrerPolicy="no-referrer"
               onError={() => setImageFailed(true)}
               className="h-full w-auto max-w-full object-contain object-top lg:object-right-bottom"
@@ -44,7 +52,7 @@ export function HeroSection({onRequestFinancing}: HeroSectionProps) {
 
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#0C0E11] via-[#0C0E11]/88 via-50% to-[#0C0E11]/25 lg:bg-gradient-to-r lg:from-[#0C0E11] lg:via-[#0C0E11]/84 lg:to-transparent"
+        className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#0C0E11] via-[#0C0E11]/90 via-55% to-[#0C0E11]/25 lg:bg-gradient-to-r lg:from-[#0C0E11] lg:via-[#0C0E11]/86 lg:to-transparent"
       />
       <div
         aria-hidden="true"
@@ -55,28 +63,31 @@ export function HeroSection({onRequestFinancing}: HeroSectionProps) {
         className="pointer-events-none absolute inset-x-0 bottom-0 h-32 bg-gradient-to-t from-[#0C0E11] to-transparent"
       />
 
-      <div className="relative z-10 mx-auto w-full max-w-[1360px] px-6 pt-36 pb-10 sm:pb-14 lg:px-12 lg:pt-36 lg:pb-20">
+      <div className="relative z-10 mx-auto w-full max-w-[1360px] px-6 pt-32 pb-10 sm:pb-14 lg:px-12 lg:pt-36 lg:pb-20">
         <div className="max-w-2xl">
           <p className="text-xs font-semibold tracking-[0.18em] uppercase text-[#E28A6B]">
-            Centro de Córdoba · Zona Tribunales · {ASSET_INFO.address}
+            GMAJ Desarrollos · Venta exclusiva edificio completo · Zona Tribunales
           </p>
 
           <h1
-            className="mt-3 font-display font-bold tracking-tight text-white leading-[1.03]"
+            className="mt-3 font-display font-bold tracking-tight text-white leading-[1.04]"
             style={{
-              fontSize: 'clamp(2.25rem, 4.3vw, 3.85rem)',
+              fontSize: 'clamp(2.1rem, 4.1vw, 3.65rem)',
               textWrap: 'balance',
             }}
           >
-            Un activo inmobiliario. Múltiples fuentes de renta.
+            Edificio en Bloque en Venta en Bv. San Juan 600, Córdoba Capital
           </h1>
 
           <div className="mt-5 max-w-xl border-l-[3px] border-[#C2451F] pl-4 sm:pl-5">
-            <p className="font-display text-lg font-semibold leading-snug text-white sm:text-xl lg:text-[1.35rem]">
-              Edificio completo en venta en bloque con financiación directa.
+            <p className="font-display text-lg font-semibold leading-snug text-white sm:text-xl lg:text-[1.3rem]">
+              Venta exclusiva del edificio completo en bloque (no alquiler ni
+              venta por unidad individual).
             </p>
-            <p className="mt-1.5 text-base font-medium leading-snug text-[#ECEFF4] sm:text-lg">
-              Local comercial, 4 lofts y terraza propia operando desde el primer día.
+            <p className="mt-1.5 text-base font-medium leading-snug text-[#ECEFF4] sm:text-[1.06rem]">
+              Pensado para inversores, PyMEs: oficinas
+              en planta baja, 4 lofts en pisos 2 y 3, y terraza propia operando
+              desde el primer día.
             </p>
           </div>
 
@@ -101,18 +112,42 @@ export function HeroSection({onRequestFinancing}: HeroSectionProps) {
             </div>
           </div>
 
-          <div className="mt-6">
+          <div className="mt-6 flex flex-wrap items-center gap-3">
             <button
               type="button"
               onClick={() => {
-                trackEvent('hero_consultar_financiacion');
-                onRequestFinancing();
+                trackEvent('hero_pedir_dossier');
+                onRequestAction('Solicitar dossier informativo');
               }}
-              className="inline-flex items-center justify-center gap-2.5 rounded-lg bg-[#C2451F] px-6 py-3.5 text-sm font-semibold text-white transition-colors duration-150 hover:bg-[#A93917] whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#C2451F]"
+              className="inline-flex items-center justify-center gap-2 rounded-lg bg-[#C2451F] px-5 py-3.5 text-sm font-semibold text-white transition-colors duration-150 hover:bg-[#A93917] whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#C2451F]"
             >
-              <span>Consultar financiación</span>
+              <FileText className="h-4 w-4" aria-hidden="true" />
+              <span>Pedir dossier</span>
               <ArrowRight className="h-4 w-4" aria-hidden="true" />
             </button>
+
+            <button
+              type="button"
+              onClick={() => {
+                trackEvent('hero_coordinar_visita');
+                onRequestAction('Coordinar visita');
+              }}
+              className="inline-flex items-center justify-center gap-2 rounded-lg border border-white/30 bg-white/10 px-5 py-3.5 text-sm font-medium text-white backdrop-blur-sm transition-colors duration-150 hover:bg-white/20 whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+            >
+              <Calendar className="h-4 w-4" aria-hidden="true" />
+              <span>Coordinar visita</span>
+            </button>
+
+            <a
+              href={getWhatsAppUrl()}
+              target="_blank"
+              rel="noopener noreferrer"
+              onClick={() => trackEvent('whatsapp_click', {origen: 'hero'})}
+              className="inline-flex items-center justify-center gap-2 rounded-lg bg-[#15803D] px-5 py-3.5 text-sm font-semibold text-white transition-colors duration-150 hover:bg-[#116932] whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#15803D]"
+            >
+              <MessageCircle className="h-4 w-4" aria-hidden="true" />
+              <span>WhatsApp</span>
+            </a>
           </div>
         </div>
       </div>

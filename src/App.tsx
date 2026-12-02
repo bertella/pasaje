@@ -6,7 +6,11 @@
 import {useEffect, useRef, useState} from 'react';
 import {MessageCircle} from 'lucide-react';
 import {AssetOverviewSection} from './components/AssetOverviewSection';
-import {FinancingContactSection} from './components/FinancingContactSection';
+import {FaqSection} from './components/FaqSection';
+import {
+  FinancingContactSection,
+  type FinancingTopic,
+} from './components/FinancingContactSection';
 import {HeroSection} from './components/HeroSection';
 import {LocationMapSection} from './components/LocationMapSection';
 import {Navbar} from './components/Navbar';
@@ -16,6 +20,9 @@ import {trackEvent} from './utils/analytics';
 
 export default function App() {
   const [quotaExceeded, setQuotaExceeded] = useState(false);
+  const [selectedTopic, setSelectedTopic] = useState<FinancingTopic>(
+    'Solicitar dossier informativo'
+  );
   const nameInputRef = useRef<HTMLInputElement | null>(null);
 
   useEffect(() => {
@@ -25,7 +32,8 @@ export default function App() {
       window.removeEventListener('gmp-quota-exceeded', onQuotaExceeded);
   }, []);
 
-  const handleRequestFinancing = () => {
+  const handleRequestAction = (topic: FinancingTopic) => {
+    setSelectedTopic(topic);
     const section = document.getElementById('financiacion');
     section?.scrollIntoView({behavior: 'smooth', block: 'start'});
     setTimeout(() => {
@@ -55,11 +63,16 @@ export default function App() {
       <Navbar />
 
       <main>
-        <HeroSection onRequestFinancing={handleRequestFinancing} />
+        <HeroSection onRequestAction={handleRequestAction} />
         <PropertyCarousel />
-        <AssetOverviewSection onRequestFinancing={handleRequestFinancing} />
+        <AssetOverviewSection onRequestAction={handleRequestAction} />
         <LocationMapSection />
-        <FinancingContactSection nameInputRef={nameInputRef} />
+        <FaqSection />
+        <FinancingContactSection
+          nameInputRef={nameInputRef}
+          selectedTopic={selectedTopic}
+          onSelectTopic={setSelectedTopic}
+        />
       </main>
 
       <a

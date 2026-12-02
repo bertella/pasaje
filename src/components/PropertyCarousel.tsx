@@ -194,7 +194,7 @@ export function PropertyCarousel() {
               01 · Registro fotográfico real
             </span>
             <h2 className="mt-2 font-display text-3xl font-bold tracking-tight text-[#141619] sm:text-4xl leading-[1.12]">
-              Recorrido por la propiedad
+              Recorrido por el edificio en Bv. San Juan 600
             </h2>
           </div>
 
@@ -262,7 +262,10 @@ export function PropertyCarousel() {
                     <img
                       src={photo.src}
                       alt={photo.alt}
+                      width={photo.width}
+                      height={photo.height}
                       loading={Math.abs(idx - safeIndex) <= 2 ? 'eager' : 'lazy'}
+                      decoding="async"
                       draggable={false}
                       referrerPolicy="no-referrer"
                       onError={() =>
@@ -364,8 +367,11 @@ export function PropertyCarousel() {
                   >
                     <img
                       src={photo.src}
-                      alt=""
+                      alt={`Vista previa: ${photo.title}`}
+                      width={photo.width}
+                      height={photo.height}
                       loading="lazy"
+                      decoding="async"
                       referrerPolicy="no-referrer"
                       className="h-full w-full object-cover"
                     />
@@ -443,6 +449,9 @@ export function PropertyCarousel() {
                 <img
                   src={activePhoto.src}
                   alt={activePhoto.alt}
+                  width={activePhoto.width}
+                  height={activePhoto.height}
+                  decoding="async"
                   draggable={false}
                   referrerPolicy="no-referrer"
                   onClick={() => setLightboxZoomed((prev) => !prev)}
