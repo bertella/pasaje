@@ -80,7 +80,7 @@ export default function App() {
         target="_blank"
         rel="noopener noreferrer"
         aria-label="Consultar financiación por WhatsApp"
-        onClick={() => trackEvent('whatsapp_click', {origen: 'cta_flotante'})}
+        onClick={() => trackEvent('click_whatsapp', {origen: 'cta_flotante'})}
         className="fixed right-4 bottom-4 z-30 inline-flex sm:hidden items-center gap-2 rounded-lg bg-[#15803D] px-4 py-3 text-xs font-semibold tracking-wide text-white shadow-lg transition-colors duration-150 hover:bg-[#116932] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#15803D]"
       >
         <MessageCircle className="h-4 w-4" aria-hidden="true" />

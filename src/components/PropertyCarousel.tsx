@@ -1,22 +1,18 @@
-import {useCallback, useEffect, useRef, useState} from 'react';
-import {
-  ChevronLeft,
-  ChevronRight,
-  Expand,
-  X,
-  ZoomIn,
-  ZoomOut,
-} from 'lucide-react';
+import {Suspense, lazy, useCallback, useEffect, useRef, useState} from 'react';
+import {ChevronLeft, ChevronRight, Expand} from 'lucide-react';
 import {
   PROPERTY_CAROUSEL_PHOTOS,
+  buildPhotoSrcSet,
   type CarouselCategory,
   type CarouselPhoto,
 } from '../data/assetData';
 import {trackEvent} from '../utils/analytics';
 
+const PhotoLightbox = lazy(() => import('./PhotoLightbox'));
+
 const FILTER_TABS: Array<{id: CarouselCategory; label: string}> = [
   {id: 'todas', label: 'Todas'},
-  {id: 'local', label: 'Local Comercial'},
+  {id: 'local', label: 'Oficinas PB'},
   {id: 'lofts', label: 'Lofts e Interiores'},
   {id: 'terraza', label: 'Terraza y Quincho'},
 ];
@@ -31,7 +27,6 @@ export function PropertyCarousel() {
   const trackRef = useRef<HTMLDivElement | null>(null);
   const scrollTimerRef = useRef<number | null>(null);
   const thumbRefs = useRef<Array<HTMLButtonElement | null>>([]);
-  const lightboxTouchStart = useRef<{x: number; y: number} | null>(null);
 
   const filteredPhotos: CarouselPhoto[] =
     category === 'todas'
@@ -161,27 +156,6 @@ export function PropertyCarousel() {
     };
   }, [lightboxOpen, handlePrev, handleNext]);
 
-  const handleLightboxTouchStart = (e: React.TouchEvent) => {
-    if (lightboxZoomed) return;
-    const touch = e.touches[0];
-    if (!touch) return;
-    lightboxTouchStart.current = {x: touch.clientX, y: touch.clientY};
-  };
-
-  const handleLightboxTouchEnd = (e: React.TouchEvent) => {
-    if (lightboxZoomed || !lightboxTouchStart.current) return;
-    const touch = e.changedTouches[0];
-    if (touch) {
-      const dx = touch.clientX - lightboxTouchStart.current.x;
-      const dy = touch.clientY - lightboxTouchStart.current.y;
-      if (Math.abs(dx) > 35 && Math.abs(dx) > Math.abs(dy)) {
-        if (dx < 0) handleNext();
-        else handlePrev();
-      }
-    }
-    lightboxTouchStart.current = null;
-  };
-
   return (
     <section
       id="galeria-propiedad"
@@ -191,10 +165,10 @@ export function PropertyCarousel() {
         <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
           <div>
             <span className="block text-xs font-semibold tracking-[0.18em] uppercase text-[#C2451F]">
-              01 · Registro fotográfico real
+              01 · Registro fotográfico del edificio
             </span>
             <h2 className="mt-2 font-display text-3xl font-bold tracking-tight text-[#141619] sm:text-4xl leading-[1.12]">
-              Recorrido por el edificio en Bv. San Juan 600
+              Recorrido por las oficinas, 4 lofts y terraza en Bv. San Juan 600
             </h2>
           </div>
 
@@ -261,13 +235,14 @@ export function PropertyCarousel() {
                   {!failedIds[photo.id] ? (
                     <img
                       src={photo.src}
+                      srcSet={buildPhotoSrcSet(photo)}
+                      sizes="(max-width: 640px) 96vw, 1280px"
                       alt={photo.alt}
                       width={photo.width}
                       height={photo.height}
-                      loading={Math.abs(idx - safeIndex) <= 2 ? 'eager' : 'lazy'}
+                      loading="lazy"
                       decoding="async"
                       draggable={false}
-                      referrerPolicy="no-referrer"
                       onError={() =>
                         setFailedIds((prev) => ({...prev, [photo.id]: true}))
                       }
@@ -327,6 +302,11 @@ export function PropertyCarousel() {
               <span className="text-sm font-medium text-white">
                 {activePhoto.title}
               </span>
+              {activePhoto.needsRealPhoto && (
+                <span className="text-[11px] font-mono text-[#F09A7C]">
+                  [COMPLETAR: reemplazar imagen generada con IA por fotografía real]
+                </span>
+              )}
             </div>
 
             <div className="flex items-center gap-3 shrink-0">
@@ -366,13 +346,12 @@ export function PropertyCarousel() {
                     }`}
                   >
                     <img
-                      src={photo.src}
+                      src={photo.src480w}
                       alt={`Vista previa: ${photo.title}`}
                       width={photo.width}
                       height={photo.height}
                       loading="lazy"
                       decoding="async"
-                      referrerPolicy="no-referrer"
                       className="h-full w-full object-cover"
                     />
                   </button>
@@ -383,118 +362,24 @@ export function PropertyCarousel() {
         </div>
 
         {lightboxOpen && (
-          <div
-            role="dialog"
-            aria-modal="true"
-            aria-label={activePhoto.title}
-            className="fixed inset-0 z-50 flex items-center justify-center bg-[#0C0E11]/95 p-2 sm:p-6"
-            onClick={() => setLightboxOpen(false)}
-          >
-            <div
-              className="relative flex max-h-[95dvh] w-full max-w-5xl flex-col overflow-hidden rounded-xl border border-white/15 bg-[#121417] text-white"
-              onClick={(e) => e.stopPropagation()}
-            >
-              <div className="flex items-center justify-between border-b border-white/10 px-4 py-3 sm:px-5">
-                <div className="flex items-center gap-3 text-xs font-semibold tracking-[0.12em] uppercase text-[#E28A6B]">
-                  <span>{activePhoto.sectorLabel}</span>
-                  <span aria-hidden="true">·</span>
-                  <span className="font-mono text-[#9BA0AA] tabular-nums">
-                    {String(safeIndex + 1).padStart(2, '0')} /{' '}
-                    {String(filteredPhotos.length).padStart(2, '0')}
-                  </span>
-                </div>
-
-                <div className="flex items-center gap-2">
-                  <button
-                    type="button"
-                    onClick={() => setLightboxZoomed((prev) => !prev)}
-                    aria-label={
-                      lightboxZoomed ? 'Reducir zoom' : 'Acercar fotografía'
-                    }
-                    className="inline-flex h-10 items-center gap-1.5 rounded-lg border border-white/15 px-3 text-xs font-medium text-white transition-colors hover:border-[#C2451F] cursor-pointer"
-                  >
-                    {lightboxZoomed ? (
-                      <>
-                        <ZoomOut className="h-4 w-4" aria-hidden="true" />
-                        <span className="hidden sm:inline">Ajustar</span>
-                      </>
-                    ) : (
-                      <>
-                        <ZoomIn className="h-4 w-4" aria-hidden="true" />
-                        <span className="hidden sm:inline">Zoom</span>
-                      </>
-                    )}
-                  </button>
-
-                  <button
-                    type="button"
-                    onClick={() => setLightboxOpen(false)}
-                    aria-label="Cerrar vista ampliada"
-                    className="inline-flex h-10 w-10 items-center justify-center rounded-lg border border-white/15 text-white transition-colors hover:border-[#C2451F] cursor-pointer"
-                  >
-                    <X className="h-4 w-4" />
-                  </button>
-                </div>
-              </div>
-
-              <div
-                className={`relative flex-1 bg-[#0A0C0E] ${
-                  lightboxZoomed
-                    ? 'overflow-auto touch-pan-x touch-pan-y'
-                    : 'flex items-center justify-center overflow-hidden'
-                }`}
-                onTouchStart={handleLightboxTouchStart}
-                onTouchEnd={handleLightboxTouchEnd}
-              >
-                <img
-                  src={activePhoto.src}
-                  alt={activePhoto.alt}
-                  width={activePhoto.width}
-                  height={activePhoto.height}
-                  decoding="async"
-                  draggable={false}
-                  referrerPolicy="no-referrer"
-                  onClick={() => setLightboxZoomed((prev) => !prev)}
-                  className={
-                    lightboxZoomed
-                      ? 'w-[175%] max-w-none sm:w-[140%] h-auto cursor-zoom-out select-none'
-                      : 'max-h-[74dvh] w-full object-contain cursor-zoom-in select-none transition-transform duration-150'
-                  }
-                />
-              </div>
-
-              <div className="flex items-center justify-between gap-4 border-t border-white/10 px-4 py-3.5 sm:px-6">
-                <p className="text-xs sm:text-sm font-medium text-white">
-                  {activePhoto.title}
-                </p>
-
-                <div className="flex items-center gap-2 shrink-0">
-                  <button
-                    type="button"
-                    onClick={() => {
-                      setLightboxZoomed(false);
-                      handlePrev();
-                    }}
-                    aria-label="Foto anterior"
-                    className="inline-flex h-11 w-11 items-center justify-center rounded-lg border border-white/15 text-white transition-colors hover:border-[#C2451F] cursor-pointer"
-                  >
-                    <ChevronLeft className="h-4 w-4" />
-                  </button>
-                  <button
-                    type="button"
-                    onClick={() => {
-                      setLightboxZoomed(false);
-                      handleNext();
-                    }}
-                    aria-label="Siguiente foto"
-                    className="inline-flex h-11 w-11 items-center justify-center rounded-lg border border-white/15 text-white transition-colors hover:border-[#C2451F] cursor-pointer"
-                  >
-                    <ChevronRight className="h-4 w-4" />
-                  </button>
-                </div>
-              </div>
-            </div>
-          </div>
+          <Suspense fallback={null}>
+            <PhotoLightbox
+              photo={activePhoto}
+              currentIndex={safeIndex}
+              total={filteredPhotos.length}
+              zoomed={lightboxZoomed}
+              onToggleZoom={() => setLightboxZoomed((prev) => !prev)}
+              onClose={() => setLightboxOpen(false)}
+              onPrev={() => {
+                setLightboxZoomed(false);
+                handlePrev();
+              }}
+              onNext={() => {
+                setLightboxZoomed(false);
+                handleNext();
+              }}
+            />
+          </Suspense>
         )}
       </div>
     </section>

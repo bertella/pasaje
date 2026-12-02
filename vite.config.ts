@@ -4,7 +4,7 @@ import fs from 'fs';
 import path from 'path';
 import {defineConfig, loadEnv} from 'vite';
 
-export default defineConfig(({mode}) => {
+export default defineConfig(({mode, isSsrBuild}) => {
   const env = loadEnv(mode, '.', '');
   const mapsApiKey =
     env.VITE_GOOGLE_MAPS_API_KEY ||
@@ -13,13 +13,36 @@ export default defineConfig(({mode}) => {
     process.env.GOOGLE_MAPS_API_KEY ||
     '';
 
+  const siteUrl = (
+    env.SITE_URL ||
+    env.VITE_SITE_URL ||
+    process.env.SITE_URL ||
+    process.env.VITE_SITE_URL ||
+    'https://pasaje-lime.vercel.app'
+  ).replace(/\/+$/, '');
+
+  const gaMeasurementId =
+    env.GA_MEASUREMENT_ID ||
+    env.VITE_GA_MEASUREMENT_ID ||
+    process.env.GA_MEASUREMENT_ID ||
+    process.env.VITE_GA_MEASUREMENT_ID ||
+    '';
+
   return {
     define: {
       __GMP_API_KEY__: JSON.stringify(mapsApiKey),
+      __SITE_URL__: JSON.stringify(siteUrl),
+      __GA_MEASUREMENT_ID__: JSON.stringify(gaMeasurementId),
     },
     plugins: [
       react(),
       tailwindcss(),
+      {
+        name: 'inject-site-url-html',
+        transformIndexHtml(html) {
+          return html.replace(/__SITE_URL__/g, siteUrl);
+        },
+      },
       // Copies src/assets into dist/ so root-relative URLs like
       // "/src/assets/images/..." (e.g. generate_image output) still resolve
       // in production builds. Do not remove.
@@ -27,7 +50,7 @@ export default defineConfig(({mode}) => {
         name: 'copy-unbundled-src-assets',
         apply: 'build',
         closeBundle(error?: Error): void {
-          if (error) {
+          if (error || isSsrBuild) {
             return;
           }
           const distDir = path.resolve(__dirname, 'dist');
@@ -39,6 +62,26 @@ export default defineConfig(({mode}) => {
         },
       },
     ],
+    build: isSsrBuild
+      ? undefined
+      : {
+          rollupOptions: {
+            output: {
+              manualChunks(id: string) {
+                if (
+                  id.includes('node_modules/react/') ||
+                  id.includes('node_modules/react-dom/')
+                ) {
+                  return 'react-vendor';
+                }
+                if (id.includes('node_modules/lucide-react/')) {
+                  return 'icons';
+                }
+                return undefined;
+              },
+            },
+          },
+        },
     resolve: {
       alias: {
         '@': path.resolve(__dirname, '.'),

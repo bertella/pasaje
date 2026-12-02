@@ -8,7 +8,8 @@ const NAV_LINKS = [
   {href: '#galeria-propiedad', label: 'Galería'},
   {href: '#activo', label: 'El Activo'},
   {href: '#ubicacion', label: 'Ubicación'},
-  {href: '#financiacion', label: 'Financiación'},
+  {href: '#preguntas-frecuentes', label: 'Preguntas'},
+  {href: '#financiacion', label: 'Dossier'},
 ];
 
 export function Navbar() {
@@ -43,7 +44,7 @@ export function Navbar() {
 
         <nav
           aria-label="Navegación principal"
-          className="hidden md:flex items-center gap-8 text-sm font-medium text-white/80"
+          className="hidden md:flex items-center gap-7 text-sm font-medium text-white/85"
         >
           {NAV_LINKS.map((link) => (
             <a
@@ -61,7 +62,7 @@ export function Navbar() {
             href={getWhatsAppUrl()}
             target="_blank"
             rel="noopener noreferrer"
-            onClick={() => trackEvent('whatsapp_click', {origen: 'navbar'})}
+            onClick={() => trackEvent('click_whatsapp', {origen: 'navbar'})}
             className="hidden sm:inline-flex items-center justify-center gap-2 rounded-lg bg-[#C2451F] px-4 py-2.5 text-xs font-semibold tracking-wide text-white transition-colors duration-150 hover:bg-[#A93917] whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#C2451F]"
           >
             <MessageSquare className="h-3.5 w-3.5" aria-hidden="true" />
@@ -99,7 +100,7 @@ export function Navbar() {
               rel="noopener noreferrer"
               onClick={() => {
                 setMobileOpen(false);
-                trackEvent('whatsapp_click', {origen: 'navbar_mobile'});
+                trackEvent('click_whatsapp', {origen: 'navbar_mobile'});
               }}
               className="mt-3 inline-flex w-full items-center justify-center gap-2 rounded-lg bg-[#C2451F] px-5 py-3 text-sm font-semibold text-white"
             >

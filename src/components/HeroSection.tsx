@@ -11,6 +11,8 @@ interface HeroSectionProps {
 export function HeroSection({onRequestAction}: HeroSectionProps) {
   const [imageFailed, setImageFailed] = useState(false);
 
+  const heroSrcSet = `${ASSET_IMAGES.fachada480w} 480w, ${ASSET_IMAGES.fachada} ${ASSET_IMAGES.fachadaWidth}w`;
+
   return (
     <section
       id="presentacion"
@@ -19,25 +21,25 @@ export function HeroSection({onRequestAction}: HeroSectionProps) {
       {!imageFailed ? (
         <>
           <img
-            src={ASSET_IMAGES.fachada}
+            src={ASSET_IMAGES.fachada480w}
             alt=""
             aria-hidden="true"
             width={ASSET_IMAGES.fachadaWidth}
             height={ASSET_IMAGES.fachadaHeight}
             decoding="async"
-            referrerPolicy="no-referrer"
             className="pointer-events-none absolute inset-0 h-full w-full scale-110 object-cover object-center opacity-40 blur-2xl"
           />
 
           <div className="pointer-events-none absolute inset-x-0 top-14 bottom-10 flex items-start justify-center lg:inset-y-0 lg:right-0 lg:left-auto lg:w-[58%] lg:items-end lg:justify-end lg:pt-16 lg:bottom-0">
             <img
               src={ASSET_IMAGES.fachada}
-              alt="Fachada del edificio completo en venta en bloque en Bv. San Juan 600, Córdoba Capital"
+              srcSet={heroSrcSet}
+              sizes="(max-width: 1024px) 92vw, 58vw"
+              alt="Fachada del edificio completo en bloque en venta en Bv. San Juan 600, Córdoba Capital"
               width={ASSET_IMAGES.fachadaWidth}
               height={ASSET_IMAGES.fachadaHeight}
               fetchPriority="high"
               decoding="async"
-              referrerPolicy="no-referrer"
               onError={() => setImageFailed(true)}
               className="h-full w-auto max-w-full object-contain object-top lg:object-right-bottom"
             />
@@ -66,7 +68,7 @@ export function HeroSection({onRequestAction}: HeroSectionProps) {
       <div className="relative z-10 mx-auto w-full max-w-[1360px] px-6 pt-32 pb-10 sm:pb-14 lg:px-12 lg:pt-36 lg:pb-20">
         <div className="max-w-2xl">
           <p className="text-xs font-semibold tracking-[0.18em] uppercase text-[#E28A6B]">
-            GMAJ Desarrollos · Venta exclusiva edificio completo · Zona Tribunales
+            GMAJ Desarrollos · Edificio completo en block · Zona Tribunales
           </p>
 
           <h1
@@ -76,7 +78,7 @@ export function HeroSection({onRequestAction}: HeroSectionProps) {
               textWrap: 'balance',
             }}
           >
-            Edificio en Bloque en Venta en Bv. San Juan 600, Córdoba Capital
+            Edificio en bloque en venta en Córdoba Capital: Bv. San Juan 600
           </h1>
 
           <div className="mt-5 max-w-xl border-l-[3px] border-[#C2451F] pl-4 sm:pl-5">
@@ -85,9 +87,9 @@ export function HeroSection({onRequestAction}: HeroSectionProps) {
               venta por unidad individual).
             </p>
             <p className="mt-1.5 text-base font-medium leading-snug text-[#ECEFF4] sm:text-[1.06rem]">
-              Pensado para inversores, PyMEs: oficinas
-              en planta baja, 4 lofts en pisos 2 y 3, y terraza propia operando
-              desde el primer día.
+              Edificio en block en venta en Córdoba pensado para inversores,
+              gente de campo y empresas / PyMEs: oficinas en planta baja, 4
+              lofts en pisos 2 y 3 y terraza propia operando desde el primer día.
             </p>
           </div>
 
@@ -122,7 +124,7 @@ export function HeroSection({onRequestAction}: HeroSectionProps) {
               className="inline-flex items-center justify-center gap-2 rounded-lg bg-[#C2451F] px-5 py-3.5 text-sm font-semibold text-white transition-colors duration-150 hover:bg-[#A93917] whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#C2451F]"
             >
               <FileText className="h-4 w-4" aria-hidden="true" />
-              <span>Pedir dossier</span>
+              <span>Pedir el dossier</span>
               <ArrowRight className="h-4 w-4" aria-hidden="true" />
             </button>
 
@@ -142,13 +144,17 @@ export function HeroSection({onRequestAction}: HeroSectionProps) {
               href={getWhatsAppUrl()}
               target="_blank"
               rel="noopener noreferrer"
-              onClick={() => trackEvent('whatsapp_click', {origen: 'hero'})}
+              onClick={() => trackEvent('click_whatsapp', {origen: 'hero'})}
               className="inline-flex items-center justify-center gap-2 rounded-lg bg-[#15803D] px-5 py-3.5 text-sm font-semibold text-white transition-colors duration-150 hover:bg-[#116932] whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#15803D]"
             >
               <MessageCircle className="h-4 w-4" aria-hidden="true" />
               <span>WhatsApp</span>
             </a>
           </div>
+
+          <p className="mt-4 text-[11px] text-[#B8BCC4]">
+            {ASSET_IMAGES.fachadaNeedsRealPhotoNote}
+          </p>
         </div>
       </div>
     </section>

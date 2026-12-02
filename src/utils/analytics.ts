@@ -1,14 +1,19 @@
 export function initAnalytics(): void {
-  const gtmId = import.meta.env.VITE_GTM_ID;
-  const gaId = import.meta.env.VITE_GA_MEASUREMENT_ID;
-
   if (typeof window === 'undefined') return;
+
+  const gtmId = import.meta.env.VITE_GTM_ID;
+  const gaFromDefine =
+    typeof __GA_MEASUREMENT_ID__ !== 'undefined' ? __GA_MEASUREMENT_ID__ : '';
+  const gaId = gaFromDefine || import.meta.env.VITE_GA_MEASUREMENT_ID || '';
+
   window.dataLayer = window.dataLayer || [];
 
   if (
     gtmId &&
     !document.getElementById('gtm-script') &&
-    !document.querySelector(`script[src*="gtm.js?id=${encodeURIComponent(gtmId)}"]`)
+    !document.querySelector(
+      `script[src*="gtm.js?id=${encodeURIComponent(gtmId)}"]`
+    )
   ) {
     window.dataLayer.push({
       'gtm.start': new Date().getTime(),

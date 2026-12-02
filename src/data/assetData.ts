@@ -11,9 +11,22 @@ export interface BuildingCompositionSummary {
   summary: string;
 }
 
+export interface TechnicalSpecRow {
+  label: string;
+  value: string;
+  detail: string;
+  needsCompletion?: boolean;
+}
+
 export interface BuyerProfile {
   id: string;
   eyebrow: string;
+  title: string;
+  description: string;
+}
+
+export interface PurchaseStep {
+  step: string;
   title: string;
   description: string;
 }
@@ -29,24 +42,32 @@ export type CarouselCategory = 'todas' | 'local' | 'lofts' | 'terraza';
 export interface CarouselPhoto {
   id: string;
   src: string;
+  src480w: string;
   width: number;
   height: number;
   category: Exclude<CarouselCategory, 'todas'>;
   sectorLabel: string;
   title: string;
   alt: string;
+  needsRealPhoto?: boolean;
 }
 
 export const ASSET_IMAGES = {
-  fachada: '/assets/aistudio/Gemini_Generated_Image_gnvlb3gnvlb3gnvl_f06a124e.jpg',
+  fachada: '/images/edificio-en-bloque-venta-cordoba-bv-san-juan-600.webp',
+  fachada480w:
+    '/images/edificio-en-bloque-venta-cordoba-bv-san-juan-600-480w.webp',
+  fachadaOg: '/images/edificio-en-bloque-venta-cordoba-bv-san-juan-600-og.jpg',
   fachadaWidth: 896,
   fachadaHeight: 1200,
+  fachadaNeedsRealPhotoNote:
+    '[COMPLETAR: reemplazar imagen de fachada generada con IA por fotografía real del frente en Bv. San Juan 600]',
 } as const;
 
 export const ASSET_INFO = {
   developerName: 'GMAJ DESARROLLOS',
   address: 'Bv. San Juan 600',
   district: 'Centro de Córdoba Capital · Zona Tribunales',
+  barrio: '[COMPLETAR: barrio oficial / zona catastral exacta]',
   priceUsd: 'USD 307.000',
   monthlyIncome: '+$3.000.000',
   coveredArea: '360 m²',
@@ -56,6 +77,10 @@ export const ASSET_INFO = {
   deed: 'Escritura',
   utilities: 'Todos los servicios',
   expenses: '$60.000',
+  phoneDisplay: '+54 9 351 204-2270',
+  phoneHref: 'tel:+5493512042270',
+  email: '[COMPLETAR: email comercial de GMAJ Desarrollos]',
+  officeHours: '[COMPLETAR: días y horario de atención para visitas]',
 } as const;
 
 export const INVESTMENT_METRICS: InvestmentMetric[] = [
@@ -89,6 +114,64 @@ export const GENERAL_SPECS: Array<{label: string; value: string}> = [
   {label: 'Expensas', value: '$60.000'},
 ];
 
+export const TECHNICAL_SPEC_ROWS: TechnicalSpecRow[] = [
+  {
+    label: 'Modalidad de venta',
+    value: 'Edificio completo en bloque',
+    detail: 'Operación integral (no se vende ni alquila por unidad individual)',
+  },
+  {
+    label: 'Superficie cubierta total',
+    value: '360 m²',
+    detail: 'Distribuida entre planta baja comercial/oficinas y pisos 2 y 3',
+  },
+  {
+    label: 'Planta Baja',
+    value: '~100 m² cubiertos',
+    detail:
+      'Oficinas y local con 2 baños y 2 cocinas; actualmente alquilado a estudio jurídico',
+  },
+  {
+    label: 'Pisos 2 y 3 (Lofts)',
+    value: '4 lofts (~55 m² c/u)',
+    detail:
+      'Dos unidades por piso; combinan renta tradicional y piso 3 activo en Airbnb',
+  },
+  {
+    label: 'Terraza superior',
+    value: '120 m² propios',
+    detail: 'Quincho techado, asador, baño completo y espacio social',
+  },
+  {
+    label: 'Superficie de terreno / lote',
+    value: '[COMPLETAR: m² totales del terreno y medidas frente x fondo]',
+    detail: 'Dato catastral a confirmar en ficha técnica',
+    needsCompletion: true,
+  },
+  {
+    label: 'Cocheras',
+    value: '[COMPLETAR: cantidad de cocheras o indicar si no posee]',
+    detail: 'Disponibilidad dentro del edificio o convenio cercano',
+    needsCompletion: true,
+  },
+  {
+    label: 'Antigüedad y orientación',
+    value: '6 años · Noroeste',
+    detail: 'Estado de conservación moderno con escritura traslativa',
+  },
+  {
+    label: 'Servicios y expensas',
+    value: 'Todos los servicios · $60.000',
+    detail: 'Infraestructura completa sobre corredor céntrico',
+  },
+  {
+    label: 'Contratos y rentabilidad anual',
+    value: '[COMPLETAR: plazo de contratos vigentes y tasa de retorno neta %]',
+    detail: 'Renta mensual informada actualmente superior a $3.000.000',
+    needsCompletion: true,
+  },
+];
+
 export const BUILDING_COMPOSITION: BuildingCompositionSummary[] = [
   {
     id: 'planta-baja',
@@ -116,7 +199,7 @@ export const BUILDING_COMPOSITION: BuildingCompositionSummary[] = [
 export const BUYER_PROFILES: BuyerProfile[] = [
   {
     id: 'inversores',
-    eyebrow: 'Renta activa desde el día uno',
+    eyebrow: 'Inversión inmobiliaria en bloque Córdoba',
     title: 'Inversores patrimoniales',
     description:
       'Adquirí un edificio completo con ingresos mensuales superiores a $3.000.000 distribuidos entre oficinas comerciales en PB y 4 lofts en pisos 2 y 3, sin depender de un único inquilino.',
@@ -126,7 +209,7 @@ export const BUYER_PROFILES: BuyerProfile[] = [
     eyebrow: 'Resguardo en ladrillo urbano',
     title: 'Gente de campo y familias',
     description:
-      'Dolarizá y diversificá patrimonio en Bv. San Juan 600, una ubicación céntrica consolidada con escritura, baja expensa ($60.000) y cercanía a Ciudad Universitaria y Tribunales.',
+      'Dolarizá y diversificá patrimonio con este edificio en block en venta en Córdoba: ubicación consolidada en Bv. San Juan 600, escritura, expensas de $60.000 y cercanía a Ciudad Universitaria y Tribunales.',
   },
   {
     id: 'empresas',
@@ -137,11 +220,45 @@ export const BUYER_PROFILES: BuyerProfile[] = [
   },
 ];
 
+export const DOSSIER_INCLUDED_ITEMS: string[] = [
+  'Ficha técnica completa de los 360 m² cubiertos (oficinas en PB y 4 lofts) más 120 m² de terraza.',
+  'Detalle de ingresos actuales (+$3.000.000 mensuales) y composición de ocupación vigente.',
+  'Alternativas de pago y financiación directa evaluables con GMAJ Desarrollos.',
+  '[COMPLETAR: indicar si el dossier incluye planos municipales, detalle de impuestos/servicios y vencimiento de contratos]',
+];
+
+export const PURCHASE_PROCESS_STEPS: PurchaseStep[] = [
+  {
+    step: '01',
+    title: 'Solicitud del dossier técnico',
+    description:
+      'Pedí el dossier desde el formulario o por WhatsApp para revisar superficies, composición de rentas y encaje para tu empresa o cartera.',
+  },
+  {
+    step: '02',
+    title: 'Visita privada en Bv. San Juan 600',
+    description:
+      'Recorremos la planta baja comercial, los 4 lofts en pisos 2 y 3 y la terraza con quincho junto a tu equipo técnico o asesor de confianza.',
+  },
+  {
+    step: '03',
+    title: 'Revisión documental y propuesta',
+    description:
+      'Validamos escritura y condiciones de los contratos vigentes para avanzar con una oferta y esquema de financiación directa o pago contado [COMPLETAR: plazos de reserva y escrituración].',
+  },
+];
+
 export const FAQ_ITEMS: FaqItem[] = [
+  {
+    id: 'que-es-edificio-en-bloque',
+    question: '¿Qué significa comprar un edificio en bloque en Córdoba?',
+    answer:
+      'Comprar en bloque implica adquirir la totalidad del edificio de Bv. San Juan 600 como un único activo inmobiliario: las oficinas en planta baja (~100 m²), los 4 lofts de pisos 2 y 3 (~55 m² cada uno) y la terraza de 120 m², manteniendo control total del inmueble y sus rentas.',
+  },
   {
     id: 'bloque-vs-unidad',
     question:
-      '¿El edificio se vende en bloque o se alquilan / venden unidades sueltas?',
+      '¿El edificio se vende en block o se alquilan / venden unidades sueltas?',
     answer:
       'La operación comprende exclusivamente la venta del edificio completo en bloque por USD 307.000. No está disponible para alquiler particular ni admite venta individual de lofts u oficinas.',
   },
@@ -153,46 +270,76 @@ export const FAQ_ITEMS: FaqItem[] = [
   },
   {
     id: 'agendar-visita',
-    question: '¿Cómo se coordina una visita en Bv. San Juan 600?',
+    question: '¿Cómo se coordina una visita presencial en Bv. San Juan 600?',
     answer:
-      'Podés agendar una recorrida presencial directamente por WhatsApp al +54 9 351 204-2270 o eligiendo "Coordinar visita" en la sección de contacto. Coordinamos horarios privados con inversores, compradores del interior o empresas interesadas en el bloque completo.',
+      'Podés agendar una recorrida presencial directamente por WhatsApp al +54 9 351 204-2270, llamando por teléfono o eligiendo "Coordinar visita" en el formulario de contacto. Coordinamos horarios privados con inversores, compradores del interior y empresas.',
+  },
+  {
+    id: 'apto-inversion-renta',
+    question:
+      '¿Es apto para inversión inmobiliaria con renta activa desde el inicio?',
+    answer:
+      'Sí. El inmueble se encuentra en operación con una renta mensual informada superior a $3.000.000, combinando planta baja alquilada a un estudio jurídico, renta tradicional en lofts y piso 3 activo en Airbnb [COMPLETAR: fecha de vencimiento de contratos y porcentaje de renta neta anual].',
+  },
+  {
+    id: 'documentacion-legal',
+    question: '¿Qué documentación se entrega al comprador?',
+    answer:
+      'El edificio cuenta con escritura traslativa de dominio y todos los servicios instalados. Para avanzar con la operación se pone a disposición de escribanía la escritura y documentación vigente [COMPLETAR: detalle de planos aprobados, estado parcelario y libre deuda].',
+  },
+  {
+    id: 'apto-sede-empresa',
+    question: '¿Sirve para instalar una sede propia de empresa o estudio?',
+    answer:
+      'Sí. La venta de este edificio de oficinas y lofts en Córdoba permite utilizar los ~100 m² de planta baja con frente sobre Bv. San Juan 600 como sede operativa o estudio profesional, y destinar los 4 lofts superiores a alojamiento corporativo o renta complementaria.',
   },
 ];
 
 export const PROPERTY_CAROUSEL_PHOTOS: CarouselPhoto[] = [
   {
     id: 'local-sala-seis',
-    src: '/assets/aistudio/Gemini_Generated_Image_lgtmculgtmculgtm_e5f4d3e2.jpg',
+    src: '/images/oficinas-planta-baja-estudio-juridico-bv-san-juan-600-cordoba.webp',
+    src480w:
+      '/images/oficinas-planta-baja-estudio-juridico-bv-san-juan-600-cordoba-480w.webp',
     width: 1200,
     height: 896,
     category: 'local',
     sectorLabel: 'Oficinas · Planta Baja',
     title: 'Planta baja — Sector profesional equipado',
     alt: 'Oficina comercial en planta baja del edificio en Bv. San Juan 600 con recepción y escritorio profesional',
+    needsRealPhoto: true,
   },
   {
     id: 'local-sala-cinco',
-    src: '/assets/aistudio/Gemini_Generated_Image_a5sd5ha5sd5ha5sd_4ab21f8f.jpg',
+    src: '/images/oficinas-planta-baja-privado-bv-san-juan-600-cordoba.webp',
+    src480w:
+      '/images/oficinas-planta-baja-privado-bv-san-juan-600-cordoba-480w.webp',
     width: 1200,
     height: 896,
     category: 'local',
     sectorLabel: 'Oficinas · Planta Baja',
     title: 'Planta baja — Oficina y circulación interior',
     alt: 'Sala privada de oficinas en planta baja del edificio en venta en Córdoba Capital',
+    needsRealPhoto: true,
   },
   {
     id: 'terraza-quincho',
-    src: '/assets/aistudio/Gemini_Generated_Image_33vxs233vxs233vx_d9cfa9e6.jpg',
+    src: '/images/terraza-quincho-parrilla-edificio-bv-san-juan-600-cordoba.webp',
+    src480w:
+      '/images/terraza-quincho-parrilla-edificio-bv-san-juan-600-cordoba-480w.webp',
     width: 896,
     height: 1200,
     category: 'terraza',
     sectorLabel: 'Terraza Superior · 120 m²',
     title: 'Terraza propia con quincho techado y parrilla',
     alt: 'Terraza superior de 120 metros cuadrados con quincho techado en madera y asador en Bv. San Juan 600',
+    needsRealPhoto: true,
   },
   {
     id: 'loft-living-cortinas',
-    src: '/assets/aistudio/2073984966_9bfa5115.webp',
+    src: '/images/loft-living-ventanal-balcon-bv-san-juan-600-cordoba.webp',
+    src480w:
+      '/images/loft-living-ventanal-balcon-bv-san-juan-600-cordoba-480w.webp',
     width: 1200,
     height: 900,
     category: 'lofts',
@@ -202,7 +349,9 @@ export const PROPERTY_CAROUSEL_PHOTOS: CarouselPhoto[] = [
   },
   {
     id: 'loft-vista-amplia-1',
-    src: '/assets/aistudio/2073984969_e26f4eee.webp',
+    src: '/images/loft-planta-abierta-comedor-dormitorio-cordoba.webp',
+    src480w:
+      '/images/loft-planta-abierta-comedor-dormitorio-cordoba-480w.webp',
     width: 1200,
     height: 900,
     category: 'lofts',
@@ -212,7 +361,8 @@ export const PROPERTY_CAROUSEL_PHOTOS: CarouselPhoto[] = [
   },
   {
     id: 'loft-cocina-1',
-    src: '/assets/aistudio/2073984971_bb9b7bce.webp',
+    src: '/images/loft-cocina-mesada-granito-bv-san-juan-600.webp',
+    src480w: '/images/loft-cocina-mesada-granito-bv-san-juan-600-480w.webp',
     width: 1200,
     height: 900,
     category: 'lofts',
@@ -222,7 +372,8 @@ export const PROPERTY_CAROUSEL_PHOTOS: CarouselPhoto[] = [
   },
   {
     id: 'loft-vista-amplia-2',
-    src: '/assets/aistudio/2073984976_184640c7.webp',
+    src: '/images/loft-estar-comedor-renta-temporaria-cordoba.webp',
+    src480w: '/images/loft-estar-comedor-renta-temporaria-cordoba-480w.webp',
     width: 1200,
     height: 900,
     category: 'lofts',
@@ -232,7 +383,8 @@ export const PROPERTY_CAROUSEL_PHOTOS: CarouselPhoto[] = [
   },
   {
     id: 'loft-dormitorio-1',
-    src: '/assets/aistudio/2073984983_2e003038.webp',
+    src: '/images/loft-dormitorio-placard-corredizo-cordoba.webp',
+    src480w: '/images/loft-dormitorio-placard-corredizo-cordoba-480w.webp',
     width: 1200,
     height: 900,
     category: 'lofts',
@@ -242,7 +394,8 @@ export const PROPERTY_CAROUSEL_PHOTOS: CarouselPhoto[] = [
   },
   {
     id: 'loft-cocina-2',
-    src: '/assets/aistudio/2073985006_8bfb466d.webp',
+    src: '/images/loft-kitchenette-iluminacion-natural-cordoba.webp',
+    src480w: '/images/loft-kitchenette-iluminacion-natural-cordoba-480w.webp',
     width: 1200,
     height: 900,
     category: 'lofts',
@@ -252,7 +405,8 @@ export const PROPERTY_CAROUSEL_PHOTOS: CarouselPhoto[] = [
   },
   {
     id: 'loft-ingreso-balcon',
-    src: '/assets/aistudio/2073985027_e04d07ce.webp',
+    src: '/images/loft-ingreso-puerta-madera-balcon-cordoba.webp',
+    src480w: '/images/loft-ingreso-puerta-madera-balcon-cordoba-480w.webp',
     width: 1200,
     height: 900,
     category: 'lofts',
@@ -262,7 +416,8 @@ export const PROPERTY_CAROUSEL_PHOTOS: CarouselPhoto[] = [
   },
   {
     id: 'loft-perspectiva-fondo',
-    src: '/assets/aistudio/2073985052_669668fe.webp',
+    src: '/images/loft-perspectiva-general-cocina-comedor-cordoba.webp',
+    src480w: '/images/loft-perspectiva-general-cocina-comedor-cordoba-480w.webp',
     width: 1200,
     height: 900,
     category: 'lofts',
@@ -272,7 +427,8 @@ export const PROPERTY_CAROUSEL_PHOTOS: CarouselPhoto[] = [
   },
   {
     id: 'loft-comedor-wa0149',
-    src: '/assets/aistudio/IMG-20260114-WA0149_84c8d280.jpg',
+    src: '/images/loft-comedor-equipado-cuatro-sillas-cordoba.webp',
+    src480w: '/images/loft-comedor-equipado-cuatro-sillas-cordoba-480w.webp',
     width: 1200,
     height: 1600,
     category: 'lofts',
@@ -282,7 +438,9 @@ export const PROPERTY_CAROUSEL_PHOTOS: CarouselPhoto[] = [
   },
   {
     id: 'loft-cocina-anafe-wa0150',
-    src: '/assets/aistudio/IMG-20260114-WA0150_dd5116e9.jpg',
+    src: '/images/loft-cocina-anafe-vitroceramico-horno-cordoba.webp',
+    src480w:
+      '/images/loft-cocina-anafe-vitroceramico-horno-cordoba-480w.webp',
     width: 1600,
     height: 1200,
     category: 'lofts',
@@ -292,7 +450,8 @@ export const PROPERTY_CAROUSEL_PHOTOS: CarouselPhoto[] = [
   },
   {
     id: 'loft-living-wa0151',
-    src: '/assets/aistudio/IMG-20260114-WA0151_d6e42e1a.jpg',
+    src: '/images/loft-area-estar-amoblada-iluminacion-cordoba.webp',
+    src480w: '/images/loft-area-estar-amoblada-iluminacion-cordoba-480w.webp',
     width: 1200,
     height: 1600,
     category: 'lofts',
@@ -302,7 +461,9 @@ export const PROPERTY_CAROUSEL_PHOTOS: CarouselPhoto[] = [
   },
   {
     id: 'loft-bano-wa0152',
-    src: '/assets/aistudio/IMG-20260114-WA0152_d625bd03.jpg',
+    src: '/images/loft-bano-completo-porcelanato-marmolado-cordoba.webp',
+    src480w:
+      '/images/loft-bano-completo-porcelanato-marmolado-cordoba-480w.webp',
     width: 1200,
     height: 1600,
     category: 'lofts',
@@ -312,7 +473,8 @@ export const PROPERTY_CAROUSEL_PHOTOS: CarouselPhoto[] = [
   },
   {
     id: 'loft-dormitorio-wa0153',
-    src: '/assets/aistudio/IMG-20260114-WA0153_ad7d61b4.jpg',
+    src: '/images/loft-dormitorio-luminoso-placard-cordoba.webp',
+    src480w: '/images/loft-dormitorio-luminoso-placard-cordoba-480w.webp',
     width: 1600,
     height: 1200,
     category: 'lofts',
@@ -322,7 +484,8 @@ export const PROPERTY_CAROUSEL_PHOTOS: CarouselPhoto[] = [
   },
   {
     id: 'loft-dormitorio-wa0154',
-    src: '/assets/aistudio/IMG-20260114-WA0154_c9254b07.jpg',
+    src: '/images/loft-dormitorio-cama-matrimonial-cordoba.webp',
+    src480w: '/images/loft-dormitorio-cama-matrimonial-cordoba-480w.webp',
     width: 1200,
     height: 1600,
     category: 'lofts',
@@ -332,7 +495,8 @@ export const PROPERTY_CAROUSEL_PHOTOS: CarouselPhoto[] = [
   },
   {
     id: 'loft-cortinas-wa0155',
-    src: '/assets/aistudio/IMG-20260114-WA0155_15065356.jpg',
+    src: '/images/loft-living-luz-natural-carpinteria-cordoba.webp',
+    src480w: '/images/loft-living-luz-natural-carpinteria-cordoba-480w.webp',
     width: 1200,
     height: 1600,
     category: 'lofts',
@@ -342,7 +506,8 @@ export const PROPERTY_CAROUSEL_PHOTOS: CarouselPhoto[] = [
   },
   {
     id: 'loft-pasillo-cocina-wa0156',
-    src: '/assets/aistudio/IMG-20260114-WA0156_2a52e97b.jpg',
+    src: '/images/loft-circulacion-cocina-heladera-cordoba.webp',
+    src480w: '/images/loft-circulacion-cocina-heladera-cordoba-480w.webp',
     width: 1200,
     height: 1600,
     category: 'lofts',
@@ -352,7 +517,8 @@ export const PROPERTY_CAROUSEL_PHOTOS: CarouselPhoto[] = [
   },
   {
     id: 'loft-bano-ducha-wa0157',
-    src: '/assets/aistudio/IMG-20260114-WA0157_a12d08ff.jpg',
+    src: '/images/loft-bano-sector-ducha-griferia-cordoba.webp',
+    src480w: '/images/loft-bano-sector-ducha-griferia-cordoba-480w.webp',
     width: 1200,
     height: 1600,
     category: 'lofts',
@@ -362,7 +528,8 @@ export const PROPERTY_CAROUSEL_PHOTOS: CarouselPhoto[] = [
   },
   {
     id: 'loft-ventanal-balcon-wa0158',
-    src: '/assets/aistudio/IMG-20260114-WA0158_513c02aa.jpg',
+    src: '/images/loft-puerta-balcon-carpinteria-negra-cordoba.webp',
+    src480w: '/images/loft-puerta-balcon-carpinteria-negra-cordoba-480w.webp',
     width: 1200,
     height: 1600,
     category: 'lofts',
@@ -372,7 +539,8 @@ export const PROPERTY_CAROUSEL_PHOTOS: CarouselPhoto[] = [
   },
   {
     id: 'loft-mesada-wa0159',
-    src: '/assets/aistudio/IMG-20260114-WA0159_6bfd2ba5.jpg',
+    src: '/images/loft-detalle-mesada-anafe-bacha-cordoba.webp',
+    src480w: '/images/loft-detalle-mesada-anafe-bacha-cordoba-480w.webp',
     width: 1200,
     height: 1600,
     category: 'lofts',
@@ -382,7 +550,8 @@ export const PROPERTY_CAROUSEL_PHOTOS: CarouselPhoto[] = [
   },
   {
     id: 'loft-balcon-vista-wa0160',
-    src: '/assets/aistudio/IMG-20260114-WA0160_16c203dc.jpg',
+    src: '/images/loft-balcon-cielorraso-madera-bv-san-juan-600.webp',
+    src480w: '/images/loft-balcon-cielorraso-madera-bv-san-juan-600-480w.webp',
     width: 1200,
     height: 1600,
     category: 'lofts',
@@ -418,6 +587,14 @@ export const LANDMARK_QUERIES = [
     walkTime: '8 min a pie',
   },
 ];
+
+export function buildPhotoSrcSet(photo: {
+  src: string;
+  src480w: string;
+  width: number;
+}): string {
+  return `${photo.src480w} 480w, ${photo.src} ${photo.width}w`;
+}
 
 export function getWhatsAppUrl(customMessage?: string): string {
   const rawPhone = import.meta.env.VITE_WHATSAPP_NUMBER || '5493512042270';

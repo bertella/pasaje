@@ -1,35 +1,53 @@
 <!doctype html>
-<html lang="es" class="scroll-smooth">
+<html lang="es-AR" class="scroll-smooth">
+  <!--
+    Estrategia de renderizado elegida: SSG / prerenderizado estático en build-time sobre Vite + React 19
+    (vite build + vite build --ssr src/entry-server.tsx + scripts/prerender.mjs).
+    Motivo: conserva intactos el diseño, la configuración actual de Vercel y todas las interacciones
+    sin reescribir el proyecto a otro framework, pero entrega el HTML completo con H1, tablas,
+    secciones, FAQ (<details>) y datos de contacto ya renderizados en dist/index.html sin depender de JS.
+  -->
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <link
-      rel="icon"
-      type="image/svg+xml"
-      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 36 36'%3E%3Crect width='36' height='36' rx='6' fill='%23121417'/%3E%3Crect x='6' y='17' width='6' height='10' fill='%23D5D8DF'/%3E%3Crect x='14' y='9' width='8' height='18' fill='%23FFFFFF'/%3E%3Crect x='14' y='6' width='8' height='2' fill='%23C2451F'/%3E%3Crect x='24' y='13' width='6' height='14' fill='%23D5D8DF'/%3E%3Crect x='6' y='28.5' width='24' height='2' fill='%23C2451F'/%3E%3C/svg%3E"
+    <meta
+      name="robots"
+      content="index, follow, max-image-preview:large"
     />
+    <meta name="theme-color" content="#121417" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+
     <title>Edificio en Bloque en Venta Córdoba | Bv. San Juan 600</title>
     <meta
       name="description"
-      content="Venta de edificio en bloque en Bv. San Juan 600, Córdoba Capital: oficinas en PB, 4 lofts y terraza. Ideal inversión o empresa. Pedí dossier o escribí por WhatsApp."
+      content="Edificio en bloque en venta en Córdoba Capital, Bv. San Juan 600: oficinas en PB, 4 lofts y terraza propia. Ideal inversores o empresas. Pedí el dossier."
     />
-    <link rel="canonical" href="https://pasaje-lime.vercel.app/" />
+    <link rel="canonical" href="__SITE_URL__/" />
+
     <meta
       property="og:title"
       content="Edificio en Bloque en Venta Córdoba | Bv. San Juan 600"
     />
     <meta property="og:site_name" content="GMAJ Desarrollos" />
-    <meta property="og:url" content="https://pasaje-lime.vercel.app/" />
+    <meta property="og:url" content="__SITE_URL__/" />
     <meta
       property="og:description"
-      content="Venta de edificio en bloque en Bv. San Juan 600, Córdoba Capital: oficinas en PB, 4 lofts y terraza. Ideal inversión o empresa. Pedí dossier o escribí por WhatsApp."
+      content="Edificio en bloque en venta en Córdoba Capital, Bv. San Juan 600: oficinas en PB, 4 lofts y terraza propia. Ideal inversores o empresas. Pedí el dossier."
     />
     <meta
       property="og:image"
-      content="https://pasaje-lime.vercel.app/assets/aistudio/Gemini_Generated_Image_gnvlb3gnvlb3gnvl_f06a124e.jpg"
+      content="__SITE_URL__/images/edificio-en-bloque-venta-cordoba-bv-san-juan-600-og.jpg"
+    />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta
+      property="og:image:alt"
+      content="Edificio completo en bloque en venta en Bv. San Juan 600, Córdoba Capital — GMAJ Desarrollos"
     />
     <meta property="og:type" content="website" />
     <meta property="og:locale" content="es_AR" />
+
     <meta name="twitter:card" content="summary_large_image" />
     <meta
       name="twitter:title"
@@ -37,18 +55,32 @@
     />
     <meta
       name="twitter:description"
-      content="Venta de edificio en bloque en Bv. San Juan 600, Córdoba Capital: oficinas en PB, 4 lofts y terraza. Ideal inversión o empresa. Pedí dossier o escribí por WhatsApp."
+      content="Edificio en bloque en venta en Córdoba Capital, Bv. San Juan 600: oficinas en PB, 4 lofts y terraza propia. Ideal inversores o empresas. Pedí el dossier."
     />
     <meta
       name="twitter:image"
-      content="https://pasaje-lime.vercel.app/assets/aistudio/Gemini_Generated_Image_gnvlb3gnvlb3gnvl_f06a124e.jpg"
+      content="__SITE_URL__/images/edificio-en-bloque-venta-cordoba-bv-san-juan-600-og.jpg"
     />
+    <meta
+      name="twitter:image:alt"
+      content="Edificio completo en bloque en venta en Bv. San Juan 600, Córdoba Capital — GMAJ Desarrollos"
+    />
+
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;1,9..40,400&family=IBM+Plex+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap"
       rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;1,9..40,400&family=IBM+Plex+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap"
+      media="print"
+      onload="this.media='all'"
     />
+    <noscript>
+      <link
+        rel="stylesheet"
+        href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;1,9..40,400&family=IBM+Plex+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap"
+      />
+    </noscript>
+
     <!-- Google Tag Manager -->
     <script
       async
@@ -62,16 +94,31 @@
       window.gtag = gtag;
       gtag('js', new Date());
     </script>
+
     <script type="application/ld+json">
       {
         "@context": "https://schema.org",
         "@graph": [
           {
             "@type": "RealEstateAgent",
-            "@id": "https://pasaje-lime.vercel.app/#organization",
+            "@id": "__SITE_URL__/#organization",
             "name": "GMAJ Desarrollos",
-            "url": "https://pasaje-lime.vercel.app/",
+            "url": "__SITE_URL__/",
+            "logo": {
+              "@type": "ImageObject",
+              "url": "__SITE_URL__/apple-touch-icon.png",
+              "width": 180,
+              "height": 180
+            },
             "telephone": "+5493512042270",
+            "email": "[COMPLETAR: email comercial de GMAJ Desarrollos]",
+            "contactPoint": {
+              "@type": "ContactPoint",
+              "telephone": "+5493512042270",
+              "contactType": "sales",
+              "areaServed": "AR",
+              "availableLanguage": "Spanish"
+            },
             "areaServed": {
               "@type": "City",
               "name": "Córdoba"
@@ -87,24 +134,24 @@
           },
           {
             "@type": "RealEstateListing",
-            "@id": "https://pasaje-lime.vercel.app/#listing",
-            "name": "Edificio en Bloque en Venta en Bv. San Juan 600, Córdoba Capital",
-            "description": "Venta exclusiva en bloque del edificio completo en Bv. San Juan 600, Córdoba Capital. Planta baja con oficinas comerciales, pisos 2 y 3 con dos lofts por piso (4 unidades en total) y terraza superior de 120 m² con quincho. Ideal para inversores, gente de campo y empresas o PyMEs.",
-            "url": "https://pasaje-lime.vercel.app/",
-            "image": "https://pasaje-lime.vercel.app/assets/aistudio/Gemini_Generated_Image_gnvlb3gnvlb3gnvl_f06a124e.jpg",
+            "@id": "__SITE_URL__/#listing",
+            "name": "Edificio en bloque en venta en Córdoba Capital: Bv. San Juan 600",
+            "description": "Edificio en bloque en venta en Córdoba Capital, Bv. San Juan 600: oficinas en planta baja, 4 lofts en pisos 2 y 3 y terraza propia de 120 m². Ideal inversores y empresas.",
+            "url": "__SITE_URL__/",
+            "image": "__SITE_URL__/images/edificio-en-bloque-venta-cordoba-bv-san-juan-600-og.jpg",
             "provider": {
-              "@id": "https://pasaje-lime.vercel.app/#organization"
+              "@id": "__SITE_URL__/#organization"
             },
             "offers": {
               "@type": "Offer",
               "price": "307000",
               "priceCurrency": "USD",
               "availability": "https://schema.org/InStock",
-              "url": "https://pasaje-lime.vercel.app/"
+              "url": "__SITE_URL__/"
             },
             "mainEntityOfPage": {
               "@type": "WebPage",
-              "@id": "https://pasaje-lime.vercel.app/"
+              "@id": "__SITE_URL__/"
             },
             "about": {
               "@type": "ApartmentComplex",
@@ -127,31 +174,75 @@
           },
           {
             "@type": "FAQPage",
-            "@id": "https://pasaje-lime.vercel.app/#faq",
+            "@id": "__SITE_URL__/#faq",
             "mainEntity": [
               {
                 "@type": "Question",
-                "name": "¿El edificio se vende en bloque o por unidad individual / alquiler?",
+                "name": "¿Qué significa comprar un edificio en bloque en Córdoba?",
                 "acceptedAnswer": {
                   "@type": "Answer",
-                  "text": "Se comercializa exclusivamente en bloque como edificio completo. No se alquilan ni se venden unidades individuales por separado."
+                  "text": "Comprar en bloque implica adquirir la totalidad del edificio de Bv. San Juan 600 como un único activo inmobiliario: las oficinas en planta baja (~100 m²), los 4 lofts de pisos 2 y 3 (~55 m² cada uno) y la terraza de 120 m², manteniendo control total del inmueble y sus rentas."
                 }
               },
               {
                 "@type": "Question",
-                "name": "¿Qué incluye el dossier informativo del edificio?",
+                "name": "¿El edificio se vende en block o se alquilan / venden unidades sueltas?",
                 "acceptedAnswer": {
                   "@type": "Answer",
-                  "text": "El dossier incluye la ficha técnica de los 360 m² cubiertos y 120 m² de terraza, la distribución de oficinas en planta baja y los 4 lofts en pisos 2 y 3, el detalle de rentas vigentes y las alternativas de financiación directa."
+                  "text": "La operación comprende exclusivamente la venta del edificio completo en bloque por USD 307.000. No está disponible para alquiler particular ni admite venta individual de lofts u oficinas."
                 }
               },
               {
                 "@type": "Question",
-                "name": "¿Cómo agendar una visita al edificio en Bv. San Juan 600?",
+                "name": "¿Qué incluye el dossier informativo de la propiedad?",
                 "acceptedAnswer": {
                   "@type": "Answer",
-                  "text": "Podés coordinar día y horario escribiendo directamente por WhatsApp al +54 9 351 204-2270 o seleccionando Coordinar visita en la sección de contacto."
+                  "text": "El dossier reúne la ficha técnica completa de los 360 m² cubiertos y 120 m² de terraza, el desglose de superficies (oficinas en PB y 2 lofts por piso en niveles 2 y 3), detalle de ingresos actuales y alternativas de financiación directa."
                 }
+              },
+              {
+                "@type": "Question",
+                "name": "¿Cómo se coordina una visita presencial en Bv. San Juan 600?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Podés agendar una recorrida presencial directamente por WhatsApp al +54 9 351 204-2270, llamando por teléfono o eligiendo Coordinar visita en el formulario de contacto. Coordinamos horarios privados con inversores, compradores del interior y empresas."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "¿Es apto para inversión inmobiliaria con renta activa desde el inicio?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Sí. El inmueble se encuentra en operación con una renta mensual informada superior a $3.000.000, combinando planta baja alquilada a un estudio jurídico, renta tradicional en lofts y piso 3 activo en Airbnb [COMPLETAR: fecha de vencimiento de contratos y porcentaje de renta neta anual]."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "¿Qué documentación se entrega al comprador?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "El edificio cuenta con escritura traslativa de dominio y todos los servicios instalados. Para avanzar con la operación se pone a disposición de escribanía la escritura y documentación vigente [COMPLETAR: detalle de planos aprobados, estado parcelario y libre deuda]."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "¿Sirve para instalar una sede propia de empresa o estudio?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Sí. La venta de este edificio de oficinas y lofts en Córdoba permite utilizar los ~100 m² de planta baja con frente sobre Bv. San Juan 600 como sede operativa o estudio profesional, y destinar los 4 lofts superiores a alojamiento corporativo o renta complementaria."
+                }
+              }
+            ]
+          },
+          {
+            "@type": "BreadcrumbList",
+            "@id": "__SITE_URL__/#breadcrumb",
+            "itemListElement": [
+              {
+                "@type": "ListItem",
+                "position": 1,
+                "name": "Inicio — Edificio en bloque en venta Bv. San Juan 600",
+                "item": "__SITE_URL__/"
               }
             ]
           }
@@ -160,8 +251,24 @@
     </script>
   </head>
   <body class="bg-[#F5F4F1] text-[#141619] antialiased selection:bg-[#C2451F]/20 selection:text-[#141619]">
-    <div id="root"></div>
+    <div id="root"><!--app-html--></div>
+    <noscript>
+      <div style="max-width:960px;margin:24px auto;padding:20px;border:1px solid #d4d1c9;background:#ffffff;color:#141619;font-family:sans-serif">
+        <h2>Edificio en bloque en venta en Córdoba Capital: Bv. San Juan 600</h2>
+        <p>
+          GMAJ Desarrollos comercializa exclusivamente el edificio completo en
+          bloque por USD 307.000 (no venta por unidad ni alquiler particular):
+          oficinas en planta baja (~100 m²), 4 lofts en pisos 2 y 3 (~55 m² c/u)
+          y terraza propia de 120 m² con quincho. Renta mensual informada:
+          +$3.000.000.
+        </p>
+        <p>
+          Contacto directo: Bv. San Juan 600, Córdoba Capital · Teléfono /
+          WhatsApp: +54 9 351 204-2270 · [COMPLETAR: email comercial de GMAJ
+          Desarrollos].
+        </p>
+      </div>
+    </noscript>
     <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>
-

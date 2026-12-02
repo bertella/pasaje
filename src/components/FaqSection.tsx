@@ -1,10 +1,7 @@
-import {useState} from 'react';
 import {ChevronDown} from 'lucide-react';
 import {FAQ_ITEMS} from '../data/assetData';
 
 export function FaqSection() {
-  const [openId, setOpenId] = useState<string>(FAQ_ITEMS[0]?.id ?? '');
-
   return (
     <section
       id="preguntas-frecuentes"
@@ -23,41 +20,33 @@ export function FaqSection() {
               Consultas habituales sobre la compra en bloque
             </h2>
             <p className="mt-3 text-sm leading-relaxed text-[#4B4F56]">
-              Modalidad de venta del edificio completo, contenido del dossier y
-              coordinación de visitas en Bv. San Juan 600.
+              Respuestas claras sobre la modalidad en bloque, el contenido del
+              dossier, la documentación y las visitas en Bv. San Juan 600.
             </p>
           </div>
 
           <div className="lg:col-span-8 divide-y divide-[#E2E0DA] rounded-xl border border-[#E2E0DA] bg-[#FAF9F6]">
-            {FAQ_ITEMS.map((item) => {
-              const isOpen = openId === item.id;
-              return (
-                <div key={item.id} className="px-6 py-5">
-                  <button
-                    type="button"
-                    aria-expanded={isOpen}
-                    onClick={() => setOpenId(isOpen ? '' : item.id)}
-                    className="flex w-full items-center justify-between gap-4 text-left cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#C2451F]"
-                  >
-                    <h3 className="font-display text-base font-bold text-[#141619] sm:text-lg">
-                      {item.question}
-                    </h3>
-                    <ChevronDown
-                      className={`h-5 w-5 shrink-0 text-[#C2451F] transition-transform duration-200 ${
-                        isOpen ? 'rotate-180' : ''
-                      }`}
-                      aria-hidden="true"
-                    />
-                  </button>
+            {FAQ_ITEMS.map((item, idx) => (
+              <details
+                key={item.id}
+                open={idx === 0}
+                className="group px-6 py-5"
+              >
+                <summary className="flex w-full list-none items-center justify-between gap-4 text-left cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#C2451F] [&::-webkit-details-marker]:hidden">
+                  <h3 className="font-display text-base font-bold text-[#141619] sm:text-lg">
+                    {item.question}
+                  </h3>
+                  <ChevronDown
+                    className="h-5 w-5 shrink-0 text-[#C2451F] transition-transform duration-200 group-open:rotate-180"
+                    aria-hidden="true"
+                  />
+                </summary>
 
-                  {isOpen && (
-                    <p className="mt-3 text-sm leading-relaxed text-[#4B4F56]">
-                      {item.answer}
-                    </p>
-                  )}
-                </div>
-              );
-            })}
+                <p className="mt-3 text-sm leading-relaxed text-[#4B4F56]">
+                  {item.answer}
+                </p>
+              </details>
+            ))}
           </div>
         </div>
       </div>

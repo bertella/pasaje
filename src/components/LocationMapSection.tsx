@@ -23,7 +23,7 @@ export function LocationMapSection() {
         <div className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
           <div>
             <p className="text-xs font-semibold tracking-[0.18em] uppercase text-[#C2451F]">
-              03 · Ubicación
+              03 · Ubicación y entorno
             </p>
             <h2
               className="mt-2 font-display text-3xl font-bold tracking-tight text-[#141619] sm:text-4xl leading-[1.12]"
@@ -31,6 +31,14 @@ export function LocationMapSection() {
             >
               {ASSET_INFO.address} · {ASSET_INFO.district}
             </h2>
+            <p className="mt-2 max-w-2xl text-sm text-[#4B4F56]">
+              Corredor estratégico sobre bulevar de alto flujo entre Tribunales
+              I, La Cañada y el acceso a Nueva Córdoba. Barrio:{' '}
+              <span className="font-medium text-[#141619]">
+                {ASSET_INFO.barrio}
+              </span>
+              .
+            </p>
           </div>
 
           <a
@@ -89,6 +97,11 @@ export function LocationMapSection() {
                   </div>
                 ))}
               </div>
+
+              <p className="mt-3 text-xs leading-relaxed text-[#5D6169]">
+                [COMPLETAR: líneas de transporte urbano específicas, centros de
+                salud, bancos o comercios cercanos a destacar en esta cuadra]
+              </p>
             </div>
 
             <div className="rounded-xl border border-[#E2E0DA] border-l-[3px] border-l-[#C2451F] bg-[#FAF8F5] p-4 sm:p-5">
