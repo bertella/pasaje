@@ -1,6 +1,6 @@
 import {useEffect, useState} from 'react';
 import {Menu, MessageSquare, X} from 'lucide-react';
-import {getWhatsAppUrl} from '../data/assetData';
+import {getWhatsAppContactUrl} from '../data/assetData';
 import {trackEvent} from '../utils/analytics';
 import {BrandLogo} from './BrandLogo';
 
@@ -9,7 +9,7 @@ const NAV_LINKS = [
   {href: '#activo', label: 'El Activo'},
   {href: '#ubicacion', label: 'Ubicación'},
   {href: '#preguntas-frecuentes', label: 'Preguntas'},
-  {href: '#financiacion', label: 'Dossier'},
+  {href: '#proceso-dossier', label: 'Dossier'},
 ];
 
 export function Navbar() {
@@ -33,7 +33,7 @@ export function Navbar() {
           : 'bg-gradient-to-b from-[#0C0E11]/85 via-[#0C0E11]/45 to-transparent'
       }`}
     >
-      <div className="mx-auto flex max-w-[1360px] items-center justify-between gap-8 px-6 py-3.5 lg:px-12">
+      <div className="mx-auto flex max-w-[1360px] items-center justify-between gap-4 px-5 py-3.5 sm:gap-8 sm:px-6 lg:px-12">
         <a
           href="#presentacion"
           aria-label="GMAJ DESARROLLOS — Inicio"
@@ -57,16 +57,17 @@ export function Navbar() {
           ))}
         </nav>
 
-        <div className="flex items-center gap-3 shrink-0">
+        <div className="flex items-center gap-2.5 shrink-0">
           <a
-            href={getWhatsAppUrl()}
+            href={getWhatsAppContactUrl()}
             target="_blank"
             rel="noopener noreferrer"
-            onClick={() => trackEvent('click_whatsapp', {origen: 'navbar'})}
-            className="hidden sm:inline-flex items-center justify-center gap-2 rounded-lg bg-[#C2451F] px-4 py-2.5 text-xs font-semibold tracking-wide text-white transition-colors duration-150 hover:bg-[#A93917] whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#C2451F]"
+            onClick={() => trackEvent('whatsapp_click', {origen: 'navbar'})}
+            className="inline-flex items-center justify-center gap-2 rounded-lg bg-[#15803D] px-3 py-2 text-xs font-semibold tracking-wide text-white transition-colors duration-150 hover:bg-[#116932] sm:px-4 sm:py-2.5 whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#15803D]"
           >
             <MessageSquare className="h-3.5 w-3.5" aria-hidden="true" />
-            <span>Consultar por WhatsApp</span>
+            <span className="sm:hidden">WhatsApp</span>
+            <span className="hidden sm:inline">Consultar por WhatsApp</span>
           </a>
 
           <button
@@ -74,39 +75,30 @@ export function Navbar() {
             aria-expanded={mobileOpen}
             aria-label={mobileOpen ? 'Cerrar menú' : 'Abrir menú'}
             onClick={() => setMobileOpen((prev) => !prev)}
-            className="inline-flex h-11 w-11 items-center justify-center rounded-lg border border-white/20 text-white md:hidden cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#C2451F]"
+            className="inline-flex h-10 w-10 items-center justify-center rounded-lg border border-white/20 text-white md:hidden cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#C2451F]"
           >
-            {mobileOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
+            {mobileOpen ? (
+              <X className="h-5 w-5" />
+            ) : (
+              <Menu className="h-5 w-5" />
+            )}
           </button>
         </div>
       </div>
 
       {mobileOpen && (
-        <div className="border-t border-white/10 bg-[#121417] px-6 py-5 md:hidden">
-          <nav aria-label="Menú móvil" className="flex flex-col gap-2">
+        <div className="border-t border-white/10 bg-[#121417] px-6 py-4 md:hidden">
+          <nav aria-label="Menú móvil" className="flex flex-col">
             {NAV_LINKS.map((link) => (
               <a
                 key={link.href}
                 href={link.href}
                 onClick={() => setMobileOpen(false)}
-                className="py-2.5 text-base font-medium text-white/90 border-b border-white/10 last:border-b-0"
+                className="py-3 text-base font-medium text-white/90 border-b border-white/10 last:border-b-0"
               >
                 {link.label}
               </a>
             ))}
-            <a
-              href={getWhatsAppUrl()}
-              target="_blank"
-              rel="noopener noreferrer"
-              onClick={() => {
-                setMobileOpen(false);
-                trackEvent('click_whatsapp', {origen: 'navbar_mobile'});
-              }}
-              className="mt-3 inline-flex w-full items-center justify-center gap-2 rounded-lg bg-[#C2451F] px-5 py-3 text-sm font-semibold text-white"
-            >
-              <MessageSquare className="h-4 w-4" aria-hidden="true" />
-              <span>Consultar por WhatsApp</span>
-            </a>
           </nav>
         </div>
       )}

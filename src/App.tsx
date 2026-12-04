@@ -3,27 +3,21 @@
  * SPDX-License-Identifier: Apache-2.0
  */
 
-import {useEffect, useRef, useState} from 'react';
-import {MessageCircle} from 'lucide-react';
+import {useCallback, useEffect, useState} from 'react';
 import {AssetOverviewSection} from './components/AssetOverviewSection';
+import {DossierModal, type DossierOrigin} from './components/DossierModal';
 import {FaqSection} from './components/FaqSection';
-import {
-  FinancingContactSection,
-  type FinancingTopic,
-} from './components/FinancingContactSection';
+import {FinancingContactSection} from './components/FinancingContactSection';
 import {HeroSection} from './components/HeroSection';
 import {LocationMapSection} from './components/LocationMapSection';
 import {Navbar} from './components/Navbar';
 import {PropertyCarousel} from './components/PropertyCarousel';
-import {getWhatsAppUrl} from './data/assetData';
 import {trackEvent} from './utils/analytics';
 
 export default function App() {
   const [quotaExceeded, setQuotaExceeded] = useState(false);
-  const [selectedTopic, setSelectedTopic] = useState<FinancingTopic>(
-    'Solicitar dossier informativo'
-  );
-  const nameInputRef = useRef<HTMLInputElement | null>(null);
+  const [dossierModalOpen, setDossierModalOpen] = useState(false);
+  const [dossierOrigin, setDossierOrigin] = useState<DossierOrigin>('hero');
 
   useEffect(() => {
     const onQuotaExceeded = () => setQuotaExceeded(true);
@@ -32,14 +26,15 @@ export default function App() {
       window.removeEventListener('gmp-quota-exceeded', onQuotaExceeded);
   }, []);
 
-  const handleRequestAction = (topic: FinancingTopic) => {
-    setSelectedTopic(topic);
-    const section = document.getElementById('financiacion');
-    section?.scrollIntoView({behavior: 'smooth', block: 'start'});
-    setTimeout(() => {
-      nameInputRef.current?.focus();
-    }, 350);
-  };
+  const handleOpenDossierModal = useCallback((origin: DossierOrigin) => {
+    setDossierOrigin(origin);
+    setDossierModalOpen(true);
+    trackEvent('dossier_form_open', {origen: origin});
+  }, []);
+
+  const handleCloseDossierModal = useCallback(() => {
+    setDossierModalOpen(false);
+  }, []);
 
   return (
     <div className="min-h-screen bg-[#F5F4F1] text-[#141619]">
@@ -63,29 +58,19 @@ export default function App() {
       <Navbar />
 
       <main>
-        <HeroSection onRequestAction={handleRequestAction} />
+        <HeroSection onOpenDossierModal={handleOpenDossierModal} />
         <PropertyCarousel />
-        <AssetOverviewSection onRequestAction={handleRequestAction} />
+        <AssetOverviewSection onOpenDossierModal={handleOpenDossierModal} />
         <LocationMapSection />
         <FaqSection />
-        <FinancingContactSection
-          nameInputRef={nameInputRef}
-          selectedTopic={selectedTopic}
-          onSelectTopic={setSelectedTopic}
-        />
+        <FinancingContactSection onOpenDossierModal={handleOpenDossierModal} />
       </main>
 
-      <a
-        href={getWhatsAppUrl()}
-        target="_blank"
-        rel="noopener noreferrer"
-        aria-label="Consultar financiación por WhatsApp"
-        onClick={() => trackEvent('click_whatsapp', {origen: 'cta_flotante'})}
-        className="fixed right-4 bottom-4 z-30 inline-flex sm:hidden items-center gap-2 rounded-lg bg-[#15803D] px-4 py-3 text-xs font-semibold tracking-wide text-white shadow-lg transition-colors duration-150 hover:bg-[#116932] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#15803D]"
-      >
-        <MessageCircle className="h-4 w-4" aria-hidden="true" />
-        <span>WhatsApp</span>
-      </a>
+      <DossierModal
+        open={dossierModalOpen}
+        origin={dossierOrigin}
+        onClose={handleCloseDossierModal}
+      />
     </div>
   );
 }

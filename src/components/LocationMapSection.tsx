@@ -33,11 +33,7 @@ export function LocationMapSection() {
             </h2>
             <p className="mt-2 max-w-2xl text-sm text-[#4B4F56]">
               Corredor estratégico sobre bulevar de alto flujo entre Tribunales
-              I, La Cañada y el acceso a Nueva Córdoba. Barrio:{' '}
-              <span className="font-medium text-[#141619]">
-                {ASSET_INFO.barrio}
-              </span>
-              .
+              I, La Cañada y el acceso a Nueva Córdoba.
             </p>
           </div>
 
@@ -98,10 +94,6 @@ export function LocationMapSection() {
                 ))}
               </div>
 
-              <p className="mt-3 text-xs leading-relaxed text-[#5D6169]">
-                [COMPLETAR: líneas de transporte urbano específicas, centros de
-                salud, bancos o comercios cercanos a destacar en esta cuadra]
-              </p>
             </div>
 
             <div className="rounded-xl border border-[#E2E0DA] border-l-[3px] border-l-[#C2451F] bg-[#FAF8F5] p-4 sm:p-5">

@@ -1,14 +1,18 @@
 import {useState} from 'react';
-import {ArrowRight, Calendar, FileText, MessageCircle} from 'lucide-react';
-import {ASSET_IMAGES, ASSET_INFO, getWhatsAppUrl} from '../data/assetData';
+import {ArrowRight, Calendar, FileText} from 'lucide-react';
+import {
+  ASSET_IMAGES,
+  ASSET_INFO,
+  getWhatsAppVisitUrl,
+} from '../data/assetData';
 import {trackEvent} from '../utils/analytics';
-import type {FinancingTopic} from './FinancingContactSection';
+import type {DossierOrigin} from './DossierModal';
 
 interface HeroSectionProps {
-  onRequestAction: (topic: FinancingTopic) => void;
+  onOpenDossierModal: (origin: DossierOrigin) => void;
 }
 
-export function HeroSection({onRequestAction}: HeroSectionProps) {
+export function HeroSection({onOpenDossierModal}: HeroSectionProps) {
   const [imageFailed, setImageFailed] = useState(false);
 
   const heroSrcSet = `${ASSET_IMAGES.fachada480w} 480w, ${ASSET_IMAGES.fachada} ${ASSET_IMAGES.fachadaWidth}w`;
@@ -87,9 +91,9 @@ export function HeroSection({onRequestAction}: HeroSectionProps) {
               venta por unidad individual).
             </p>
             <p className="mt-1.5 text-base font-medium leading-snug text-[#ECEFF4] sm:text-[1.06rem]">
-              Edificio en block en venta en Córdoba pensado para inversores,
-              gente de campo y empresas / PyMEs: oficinas en planta baja, 4
-              lofts en pisos 2 y 3 y terraza propia operando desde el primer día.
+              Pensado para inversores, familias y empresas / PyMEs: oficinas en
+              planta baja, 4 lofts en pisos 2 y 3 y terraza propia operando
+              desde el primer día.
             </p>
           </div>
 
@@ -117,44 +121,25 @@ export function HeroSection({onRequestAction}: HeroSectionProps) {
           <div className="mt-6 flex flex-wrap items-center gap-3">
             <button
               type="button"
-              onClick={() => {
-                trackEvent('hero_pedir_dossier');
-                onRequestAction('Solicitar dossier informativo');
-              }}
-              className="inline-flex items-center justify-center gap-2 rounded-lg bg-[#C2451F] px-5 py-3.5 text-sm font-semibold text-white transition-colors duration-150 hover:bg-[#A93917] whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#C2451F]"
+              onClick={() => onOpenDossierModal('hero')}
+              className="inline-flex items-center justify-center gap-2 rounded-lg bg-[#C2451F] px-6 py-3.5 text-sm font-semibold text-white shadow-lg shadow-[#C2451F]/20 transition-colors duration-150 hover:bg-[#A93917] whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#C2451F]"
             >
               <FileText className="h-4 w-4" aria-hidden="true" />
-              <span>Pedir el dossier</span>
+              <span>Solicitar dossier de inversión</span>
               <ArrowRight className="h-4 w-4" aria-hidden="true" />
             </button>
 
-            <button
-              type="button"
-              onClick={() => {
-                trackEvent('hero_coordinar_visita');
-                onRequestAction('Coordinar visita');
-              }}
-              className="inline-flex items-center justify-center gap-2 rounded-lg border border-white/30 bg-white/10 px-5 py-3.5 text-sm font-medium text-white backdrop-blur-sm transition-colors duration-150 hover:bg-white/20 whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
-            >
-              <Calendar className="h-4 w-4" aria-hidden="true" />
-              <span>Coordinar visita</span>
-            </button>
-
             <a
-              href={getWhatsAppUrl()}
+              href={getWhatsAppVisitUrl()}
               target="_blank"
               rel="noopener noreferrer"
-              onClick={() => trackEvent('click_whatsapp', {origen: 'hero'})}
-              className="inline-flex items-center justify-center gap-2 rounded-lg bg-[#15803D] px-5 py-3.5 text-sm font-semibold text-white transition-colors duration-150 hover:bg-[#116932] whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#15803D]"
+              onClick={() => trackEvent('visit_request', {origen: 'hero'})}
+              className="inline-flex items-center justify-center gap-2 rounded-lg border border-white/25 bg-white/5 px-5 py-3.5 text-sm font-medium text-white/90 backdrop-blur-sm transition-colors duration-150 hover:border-white/50 hover:bg-white/15 hover:text-white whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
             >
-              <MessageCircle className="h-4 w-4" aria-hidden="true" />
-              <span>WhatsApp</span>
+              <Calendar className="h-4 w-4" aria-hidden="true" />
+              <span>Coordinar visita privada</span>
             </a>
           </div>
-
-          <p className="mt-4 text-[11px] text-[#B8BCC4]">
-            {ASSET_IMAGES.fachadaNeedsRealPhotoNote}
-          </p>
         </div>
       </div>
     </section>

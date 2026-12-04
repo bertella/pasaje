@@ -302,11 +302,6 @@ export function PropertyCarousel() {
               <span className="text-sm font-medium text-white">
                 {activePhoto.title}
               </span>
-              {activePhoto.needsRealPhoto && (
-                <span className="text-[11px] font-mono text-[#F09A7C]">
-                  [COMPLETAR: reemplazar imagen generada con IA por fotografía real]
-                </span>
-              )}
             </div>
 
             <div className="flex items-center gap-3 shrink-0">

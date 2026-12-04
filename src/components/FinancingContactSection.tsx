@@ -1,80 +1,23 @@
-import {useState} from 'react';
 import {
+  ArrowRight,
   ArrowUpRight,
-  CheckCircle2,
-  Clock,
+  Calendar,
   FileText,
-  Mail,
   MapPin,
-  MessageCircle,
   Phone,
 } from 'lucide-react';
-import {ASSET_INFO, getWhatsAppUrl} from '../data/assetData';
+import {ASSET_INFO, getWhatsAppVisitUrl} from '../data/assetData';
 import {trackEvent} from '../utils/analytics';
 import {BrandLogo} from './BrandLogo';
-
-export type FinancingTopic =
-  | 'Solicitar dossier informativo'
-  | 'Opciones de financiación'
-  | 'Anticipo y cuotas'
-  | 'Coordinar visita';
+import type {DossierOrigin} from './DossierModal';
 
 interface FinancingContactSectionProps {
-  nameInputRef: React.RefObject<HTMLInputElement | null>;
-  selectedTopic: FinancingTopic;
-  onSelectTopic: (topic: FinancingTopic) => void;
+  onOpenDossierModal: (origin: DossierOrigin) => void;
 }
 
-const TOPICS: FinancingTopic[] = [
-  'Solicitar dossier informativo',
-  'Coordinar visita',
-  'Opciones de financiación',
-  'Anticipo y cuotas',
-];
-
-const BUYER_PROFILES_SELECT = [
-  'Inversor patrimonial',
-  'Empresa / PyME (sede propia)',
-  'Gente de campo / Familia',
-  'Otro',
-];
-
 export function FinancingContactSection({
-  nameInputRef,
-  selectedTopic,
-  onSelectTopic,
+  onOpenDossierModal,
 }: FinancingContactSectionProps) {
-  const [nombre, setNombre] = useState('');
-  const [contacto, setContacto] = useState('');
-  const [perfil, setPerfil] = useState(BUYER_PROFILES_SELECT[0]);
-  const [mensaje, setMensaje] = useState('');
-  const [aceptaPrivacidad, setAceptaPrivacidad] = useState(true);
-  const [submitted, setSubmitted] = useState(false);
-
-  const cleanName = nombre.trim();
-  const cleanContact = contacto.trim();
-  const cleanMsg = mensaje.trim();
-
-  const whatsappText = [
-    `Hola GMAJ Desarrollos${cleanName ? `, soy ${cleanName}` : ''}.`,
-    `Quiero consultar sobre "${selectedTopic}" (${perfil}) para la compra en bloque del edificio en ${ASSET_INFO.address}, Córdoba Capital (${ASSET_INFO.priceUsd}).`,
-    cleanContact ? `Contacto: ${cleanContact}.` : '',
-    cleanMsg ? `Detalle: ${cleanMsg}` : '',
-  ]
-    .filter(Boolean)
-    .join(' ');
-
-  const handleSubmit = (e: React.FormEvent<HTMLFormElement>) => {
-    e.preventDefault();
-    if (!cleanName || !cleanContact || !aceptaPrivacidad) return;
-
-    trackEvent('submit_dossier_form', {
-      tema: selectedTopic,
-      perfil,
-    });
-    setSubmitted(true);
-  };
-
   return (
     <>
       <section
@@ -82,33 +25,29 @@ export function FinancingContactSection({
         className="bg-[#121417] py-16 text-white lg:py-20"
       >
         <div className="mx-auto max-w-[1360px] px-6 lg:px-12">
-          <div className="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:gap-14 items-start">
-            <div className="lg:col-span-5">
+          <div className="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:gap-14 items-center">
+            <div className="lg:col-span-6">
               <p className="text-xs font-semibold tracking-[0.18em] uppercase text-[#E28A6B]">
-                05 · Contacto, dossier y visitas
+                05 · Visitas y contacto directo
               </p>
               <h2
                 className="mt-3 font-display text-3xl font-bold tracking-tight text-white sm:text-4xl leading-[1.1]"
                 style={{textWrap: 'balance'}}
               >
-                Pedí el dossier, coordiná una visita o consultá financiación.
+                Coordiná una visita privada en Bv. San Juan 600
               </h2>
 
               <p className="mt-4 text-base leading-relaxed text-[#B8BCC4]">
                 Comercialización exclusiva del edificio completo en bloque en{' '}
                 {ASSET_INFO.address}, Córdoba Capital (sin venta por unidad ni
-                alquiler individual). Evaluamos propuestas de anticipo y
-                financiación directa con inversores, gente de campo y empresas.
+                alquiler individual). Si ya analizaste el activo o querés
+                recorrerlo junto a tu asesor, coordinamos tu visita presencial.
               </p>
 
-              <div className="mt-7 rounded-xl border border-white/10 bg-[#1A1D22] p-5 space-y-3 text-sm text-[#D0D4DC]">
-                <h3 className="text-xs font-semibold tracking-[0.14em] uppercase text-[#E28A6B]">
-                  Canales directos · GMAJ Desarrollos
-                </h3>
-
-                <div className="flex items-start gap-2.5">
+              <div className="mt-7 flex flex-wrap items-center gap-x-6 gap-y-3 text-sm text-[#D0D4DC]">
+                <div className="flex items-center gap-2">
                   <MapPin
-                    className="mt-0.5 h-4 w-4 shrink-0 text-[#E28A6B]"
+                    className="h-4 w-4 shrink-0 text-[#E28A6B]"
                     aria-hidden="true"
                   />
                   <span>
@@ -116,7 +55,7 @@ export function FinancingContactSection({
                   </span>
                 </div>
 
-                <div className="flex items-center gap-2.5">
+                <div className="flex items-center gap-2">
                   <Phone
                     className="h-4 w-4 shrink-0 text-[#E28A6B]"
                     aria-hidden="true"
@@ -131,233 +70,44 @@ export function FinancingContactSection({
                     {ASSET_INFO.phoneDisplay}
                   </a>
                 </div>
-
-                <div className="flex items-start gap-2.5">
-                  <Mail
-                    className="mt-0.5 h-4 w-4 shrink-0 text-[#E28A6B]"
-                    aria-hidden="true"
-                  />
-                  <span>{ASSET_INFO.email}</span>
-                </div>
-
-                <div className="flex items-start gap-2.5">
-                  <Clock
-                    className="mt-0.5 h-4 w-4 shrink-0 text-[#E28A6B]"
-                    aria-hidden="true"
-                  />
-                  <span>{ASSET_INFO.officeHours}</span>
-                </div>
               </div>
             </div>
 
-            <div className="lg:col-span-7 rounded-xl border border-white/10 bg-[#1A1D22] p-6 sm:p-8">
+            <div className="lg:col-span-6 rounded-xl border border-white/10 bg-[#1A1D22] p-6 sm:p-8">
               <h3 className="font-display text-xl font-bold text-white">
-                Solicitar el dossier técnico o coordinar visita
+                Elegí tu próximo paso
               </h3>
-              <p className="mt-1 text-xs text-[#9BA0AA]">
-                Dejanos tus datos para recibir el dossier del edificio completo o
-                abrí WhatsApp con tu consulta precargada.
+              <p className="mt-2 text-sm leading-relaxed text-[#B8BCC4]">
+                Agenda una recorrida privada por las oficinas de planta baja,
+                los 4 lofts y la terraza, o descargá el dossier comercial de
+                inversión antes de visitar.
               </p>
 
-              {submitted ? (
-                <div className="mt-6 rounded-xl border border-[#15803D]/40 bg-[#15803D]/15 p-6">
-                  <div className="flex items-start gap-3">
-                    <CheckCircle2
-                      className="mt-0.5 h-5 w-5 shrink-0 text-[#4ADE80]"
-                      aria-hidden="true"
-                    />
-                    <div>
-                      <p className="font-display text-base font-bold text-white">
-                        ¡Solicitud registrada!
-                      </p>
-                      <p className="mt-1 text-sm text-[#D0D4DC]">
-                        Para recibir el dossier en el momento o confirmar día de
-                        visita en Bv. San Juan 600, podés enviar tu resumen por
-                        WhatsApp ahora mismo.
-                      </p>
-                      <div className="mt-4 flex flex-wrap gap-3">
-                        <a
-                          href={getWhatsAppUrl(whatsappText)}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          onClick={() =>
-                            trackEvent('click_whatsapp', {
-                              origen: 'post_submit_dossier',
-                              tema: selectedTopic,
-                            })
-                          }
-                          className="inline-flex items-center gap-2 rounded-lg bg-[#15803D] px-5 py-3 text-sm font-semibold text-white transition-colors hover:bg-[#116932]"
-                        >
-                          <MessageCircle className="h-4 w-4" aria-hidden="true" />
-                          <span>Recibir dossier por WhatsApp</span>
-                          <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
-                        </a>
-                        <button
-                          type="button"
-                          onClick={() => setSubmitted(false)}
-                          className="rounded-lg border border-white/20 px-4 py-3 text-xs font-medium text-white hover:border-white/40 cursor-pointer"
-                        >
-                          Editar consulta
-                        </button>
-                      </div>
-                    </div>
-                  </div>
-                </div>
-              ) : (
-                <form onSubmit={handleSubmit} className="mt-5 space-y-4">
-                  <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
-                    <div>
-                      <label
-                        htmlFor="fin-topic"
-                        className="block text-xs font-medium text-[#D0D4DC]"
-                      >
-                        Motivo de la consulta
-                      </label>
-                      <select
-                        id="fin-topic"
-                        value={selectedTopic}
-                        onChange={(e) =>
-                          onSelectTopic(e.target.value as FinancingTopic)
-                        }
-                        className="mt-1.5 w-full rounded-lg border border-white/15 bg-[#121417] px-4 py-2.5 text-sm text-white focus:border-[#C2451F] focus:outline-none"
-                      >
-                        {TOPICS.map((topic) => (
-                          <option key={topic} value={topic}>
-                            {topic}
-                          </option>
-                        ))}
-                      </select>
-                    </div>
+              <div className="mt-6 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
+                <a
+                  href={getWhatsAppVisitUrl()}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  onClick={() =>
+                    trackEvent('visit_request', {origen: 'seccion_contacto'})
+                  }
+                  className="inline-flex items-center justify-center gap-2 rounded-lg bg-[#C2451F] px-6 py-3.5 text-sm font-semibold text-white transition-colors duration-150 hover:bg-[#A93917] whitespace-nowrap focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#C2451F]"
+                >
+                  <Calendar className="h-4 w-4" aria-hidden="true" />
+                  <span>Coordinar visita privada</span>
+                  <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
+                </a>
 
-                    <div>
-                      <label
-                        htmlFor="fin-profile"
-                        className="block text-xs font-medium text-[#D0D4DC]"
-                      >
-                        Perfil del comprador
-                      </label>
-                      <select
-                        id="fin-profile"
-                        value={perfil}
-                        onChange={(e) => setPerfil(e.target.value)}
-                        className="mt-1.5 w-full rounded-lg border border-white/15 bg-[#121417] px-4 py-2.5 text-sm text-white focus:border-[#C2451F] focus:outline-none"
-                      >
-                        {BUYER_PROFILES_SELECT.map((item) => (
-                          <option key={item} value={item}>
-                            {item}
-                          </option>
-                        ))}
-                      </select>
-                    </div>
-                  </div>
-
-                  <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
-                    <div>
-                      <label
-                        htmlFor="fin-name"
-                        className="block text-xs font-medium text-[#D0D4DC]"
-                      >
-                        Nombre o empresa
-                      </label>
-                      <input
-                        ref={nameInputRef}
-                        id="fin-name"
-                        name="nombre"
-                        type="text"
-                        required
-                        value={nombre}
-                        onChange={(e) => setNombre(e.target.value)}
-                        placeholder="Ej. Martín Echeverría"
-                        className="mt-1.5 w-full rounded-lg border border-white/15 bg-[#121417] px-4 py-2.5 text-sm text-white placeholder-[#6B707A] focus:border-[#C2451F] focus:outline-none"
-                      />
-                    </div>
-
-                    <div>
-                      <label
-                        htmlFor="fin-contact"
-                        className="block text-xs font-medium text-[#D0D4DC]"
-                      >
-                        Email o teléfono de contacto
-                      </label>
-                      <input
-                        id="fin-contact"
-                        name="contacto"
-                        type="text"
-                        required
-                        value={contacto}
-                        onChange={(e) => setContacto(e.target.value)}
-                        placeholder="Ej. +54 9 351... o email@empresa.com"
-                        className="mt-1.5 w-full rounded-lg border border-white/15 bg-[#121417] px-4 py-2.5 text-sm text-white placeholder-[#6B707A] focus:border-[#C2451F] focus:outline-none"
-                      />
-                    </div>
-                  </div>
-
-                  <div>
-                    <label
-                      htmlFor="fin-msg"
-                      className="block text-xs font-medium text-[#D0D4DC]"
-                    >
-                      Mensaje, propuesta o disponibilidad horaria (opcional)
-                    </label>
-                    <textarea
-                      id="fin-msg"
-                      name="mensaje"
-                      rows={2}
-                      value={mensaje}
-                      onChange={(e) => setMensaje(e.target.value)}
-                      placeholder="Indicá si querés recibir el dossier completo, coordinar visita o consultar financiación."
-                      className="mt-1.5 w-full rounded-lg border border-white/15 bg-[#121417] px-4 py-2.5 text-sm text-white placeholder-[#6B707A] focus:border-[#C2451F] focus:outline-none"
-                    />
-                  </div>
-
-                  <label className="flex items-start gap-2.5 text-xs text-[#B8BCC4] cursor-pointer">
-                    <input
-                      type="checkbox"
-                      required
-                      checked={aceptaPrivacidad}
-                      onChange={(e) => setAceptaPrivacidad(e.target.checked)}
-                      className="mt-0.5 h-4 w-4 rounded border-white/25 bg-[#121417] accent-[#C2451F]"
-                    />
-                    <span>
-                      Acepto el tratamiento de mis datos según la{' '}
-                      <a
-                        href="/politica-de-privacidad/"
-                        className="text-white underline underline-offset-2 hover:text-[#E28A6B]"
-                      >
-                        Política de Privacidad
-                      </a>
-                      .
-                    </span>
-                  </label>
-
-                  <div className="flex flex-wrap items-center gap-3 pt-1">
-                    <button
-                      type="submit"
-                      className="inline-flex w-full sm:w-auto items-center justify-center gap-2 rounded-lg bg-[#C2451F] px-6 py-3.5 text-sm font-semibold text-white transition-colors duration-150 hover:bg-[#A93917] whitespace-nowrap cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#C2451F]"
-                    >
-                      <FileText className="h-4 w-4" aria-hidden="true" />
-                      <span>Pedir el dossier</span>
-                    </button>
-
-                    <a
-                      href={getWhatsAppUrl(whatsappText)}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      onClick={() =>
-                        trackEvent('click_whatsapp', {
-                          origen: 'seccion_financiacion',
-                          tema: selectedTopic,
-                        })
-                      }
-                      className="inline-flex w-full sm:w-auto items-center justify-center gap-2.5 rounded-lg bg-[#15803D] px-6 py-3.5 text-sm font-semibold text-white transition-colors duration-150 hover:bg-[#116932] whitespace-nowrap focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#15803D]"
-                    >
-                      <MessageCircle className="h-4 w-4" aria-hidden="true" />
-                      <span>Escribir por WhatsApp</span>
-                      <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
-                    </a>
-                  </div>
-                </form>
-              )}
+                <button
+                  type="button"
+                  onClick={() => onOpenDossierModal('seccion_contacto')}
+                  className="inline-flex items-center justify-center gap-2 rounded-lg border border-white/25 bg-white/5 px-5 py-3.5 text-sm font-medium text-white transition-colors duration-150 hover:border-white/50 hover:bg-white/15 whitespace-nowrap cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+                >
+                  <FileText className="h-4 w-4" aria-hidden="true" />
+                  <span>Solicitar dossier de inversión</span>
+                  <ArrowRight className="h-4 w-4" aria-hidden="true" />
+                </button>
+              </div>
             </div>
           </div>
         </div>
@@ -396,13 +146,13 @@ export function FinancingContactSection({
               href="#preguntas-frecuentes"
               className="hover:text-white transition-colors"
             >
-              Preguntas frecuentes
+              Preguntas
             </a>
             <a
-              href="#financiacion"
+              href="#proceso-dossier"
               className="hover:text-white transition-colors"
             >
-              Contacto
+              Dossier
             </a>
             <a
               href="/politica-de-privacidad/"

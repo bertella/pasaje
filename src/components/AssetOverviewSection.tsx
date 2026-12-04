@@ -6,17 +6,15 @@ import {
   GENERAL_SPECS,
   INVESTMENT_METRICS,
   PURCHASE_PROCESS_STEPS,
-  TECHNICAL_SPEC_ROWS,
 } from '../data/assetData';
-import {trackEvent} from '../utils/analytics';
-import type {FinancingTopic} from './FinancingContactSection';
+import type {DossierOrigin} from './DossierModal';
 
 interface AssetOverviewSectionProps {
-  onRequestAction: (topic: FinancingTopic) => void;
+  onOpenDossierModal: (origin: DossierOrigin) => void;
 }
 
 export function AssetOverviewSection({
-  onRequestAction,
+  onOpenDossierModal,
 }: AssetOverviewSectionProps) {
   return (
     <section
@@ -24,30 +22,16 @@ export function AssetOverviewSection({
       className="border-b border-[#E2E0DA] bg-white py-16 lg:py-20"
     >
       <div className="mx-auto max-w-[1360px] px-6 lg:px-12">
-        <div className="flex flex-col gap-5 sm:flex-row sm:items-end sm:justify-between">
-          <div>
-            <p className="text-xs font-semibold tracking-[0.18em] uppercase text-[#C2451F]">
-              02 · Distribución del edificio en bloque
-            </p>
-            <h2
-              className="mt-2 font-display text-3xl font-bold tracking-tight text-[#141619] sm:text-4xl leading-[1.12]"
-              style={{textWrap: 'balance'}}
-            >
-              Venta de edificio de oficinas y lofts en Córdoba
-            </h2>
-          </div>
-
-          <button
-            type="button"
-            onClick={() => {
-              trackEvent('overview_consultar_financiacion');
-              onRequestAction('Opciones de financiación');
-            }}
-            className="inline-flex items-center gap-2 self-start sm:self-auto rounded-lg bg-[#141619] px-5 py-3 text-xs font-semibold tracking-wide text-white transition-colors hover:bg-[#C2451F] whitespace-nowrap shrink-0 cursor-pointer"
+        <div>
+          <p className="text-xs font-semibold tracking-[0.18em] uppercase text-[#C2451F]">
+            02 · Distribución del edificio en bloque
+          </p>
+          <h2
+            className="mt-2 font-display text-3xl font-bold tracking-tight text-[#141619] sm:text-4xl leading-[1.12]"
+            style={{textWrap: 'balance'}}
           >
-            <span>Consultar financiación</span>
-            <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
-          </button>
+            Venta de edificio de oficinas y lofts en Córdoba
+          </h2>
         </div>
 
         <div className="mt-8 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
@@ -155,81 +139,17 @@ export function AssetOverviewSection({
           ))}
         </dl>
 
-        <div className="mt-10 rounded-xl border border-[#E2E0DA] bg-[#FAF9F6] p-6 sm:p-8">
-          <h3 className="font-display text-xl font-bold tracking-tight text-[#141619]">
-            Características y superficies del edificio en bloque
-          </h3>
-          <p className="mt-1.5 text-sm text-[#4B4F56]">
-            Detalle técnico consolidado del inmueble ubicado en Bv. San Juan
-            600, Córdoba Capital.
-          </p>
-
-          <div className="mt-5 overflow-x-auto">
-            <table className="w-full border-collapse text-left text-sm">
-              <thead>
-                <tr className="border-b border-[#DCD9D0] text-[11px] font-semibold uppercase tracking-[0.12em] text-[#5D6169]">
-                  <th scope="col" className="py-3 pr-4">
-                    Concepto
-                  </th>
-                  <th scope="col" className="py-3 pr-4">
-                    Dato del inmueble
-                  </th>
-                  <th scope="col" className="py-3">
-                    Observaciones
-                  </th>
-                </tr>
-              </thead>
-              <tbody className="divide-y divide-[#E6E3DC]">
-                {TECHNICAL_SPEC_ROWS.map((row) => (
-                  <tr key={row.label} className="align-top">
-                    <th
-                      scope="row"
-                      className="py-3 pr-4 font-semibold text-[#141619] whitespace-nowrap"
-                    >
-                      {row.label}
-                    </th>
-                    <td
-                      className={`py-3 pr-4 font-mono text-xs sm:text-sm ${
-                        row.needsCompletion
-                          ? 'font-semibold text-[#C2451F]'
-                          : 'font-semibold text-[#141619]'
-                      }`}
-                    >
-                      {row.value}
-                    </td>
-                    <td className="py-3 text-[#4B4F56]">{row.detail}</td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
-          </div>
-        </div>
-
         <div className="mt-14 border-t border-[#E2E0DA] pt-12">
-          <div className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
-            <div>
-              <p className="text-xs font-semibold tracking-[0.18em] uppercase text-[#C2451F]">
-                Encaje estratégico en Bv. San Juan 600
-              </p>
-              <h2
-                className="mt-2 font-display text-2xl font-bold tracking-tight text-[#141619] sm:text-3xl leading-[1.15]"
-                style={{textWrap: 'balance'}}
-              >
-                Ideal para inversores, gente de campo y empresas / PyMEs
-              </h2>
-            </div>
-
-            <button
-              type="button"
-              onClick={() => {
-                trackEvent('overview_pedir_dossier');
-                onRequestAction('Solicitar dossier informativo');
-              }}
-              className="inline-flex items-center gap-2 self-start sm:self-auto rounded-lg border border-[#D4D1C9] bg-[#FAF9F6] px-4 py-2.5 text-xs font-semibold text-[#141619] transition-colors hover:border-[#C2451F] hover:text-[#C2451F] whitespace-nowrap shrink-0 cursor-pointer"
+          <div>
+            <p className="text-xs font-semibold tracking-[0.18em] uppercase text-[#C2451F]">
+              Encaje estratégico en Bv. San Juan 600
+            </p>
+            <h2
+              className="mt-2 font-display text-2xl font-bold tracking-tight text-[#141619] sm:text-3xl leading-[1.15]"
+              style={{textWrap: 'balance'}}
             >
-              <span>Pedir el dossier informativo</span>
-              <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
-            </button>
+              Ideal para inversores, familias y empresas / PyMEs
+            </h2>
           </div>
 
           <div className="mt-6 grid grid-cols-1 gap-4 lg:grid-cols-3">
@@ -254,38 +174,36 @@ export function AssetOverviewSection({
 
         <div
           id="proceso-dossier"
-          className="mt-14 border-t border-[#E2E0DA] pt-12"
+          className="mt-14 scroll-mt-24 border-t border-[#E2E0DA] pt-12"
         >
-          <div className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
+          <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
             <div>
               <p className="text-xs font-semibold tracking-[0.18em] uppercase text-[#C2451F]">
-                Operación y documentación
+                Dossier comercial de inversión
               </p>
               <h2
                 className="mt-2 font-display text-2xl font-bold tracking-tight text-[#141619] sm:text-3xl leading-[1.15]"
                 style={{textWrap: 'balance'}}
               >
-                Cómo es el proceso de compra y qué incluye el dossier
+                Qué incluye el dossier y cómo avanzar
               </h2>
             </div>
 
             <button
               type="button"
-              onClick={() => {
-                trackEvent('proceso_pedir_dossier');
-                onRequestAction('Solicitar dossier informativo');
-              }}
-              className="inline-flex items-center gap-2 self-start sm:self-auto rounded-lg bg-[#C2451F] px-4 py-2.5 text-xs font-semibold text-white transition-colors hover:bg-[#A93917] whitespace-nowrap shrink-0 cursor-pointer"
+              onClick={() => onOpenDossierModal('seccion_dossier')}
+              className="inline-flex items-center gap-2 self-start sm:self-auto rounded-lg bg-[#C2451F] px-5 py-3 text-sm font-semibold text-white transition-colors hover:bg-[#A93917] whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#C2451F]"
             >
-              <FileText className="h-3.5 w-3.5" aria-hidden="true" />
-              <span>Solicitar dossier ahora</span>
+              <FileText className="h-4 w-4" aria-hidden="true" />
+              <span>Solicitar dossier de inversión</span>
+              <ArrowRight className="h-4 w-4" aria-hidden="true" />
             </button>
           </div>
 
           <div className="mt-6 grid grid-cols-1 gap-6 lg:grid-cols-12">
             <div className="lg:col-span-5 rounded-xl border border-[#1E2229] bg-[#121417] p-6 sm:p-7 text-white">
               <h3 className="font-display text-lg font-bold text-white">
-                Qué incluye el dossier informativo
+                Contenido del informe comercial (PDF)
               </h3>
               <ul className="mt-4 space-y-3 text-sm leading-relaxed text-[#D0D4DC]">
                 {DOSSIER_INCLUDED_ITEMS.map((item, idx) => (
@@ -301,7 +219,7 @@ export function AssetOverviewSection({
             </div>
 
             <div className="lg:col-span-7">
-              <h3 className="sr-only">Pasos del proceso de compra</h3>
+              <h3 className="sr-only">Recorrido de evaluación</h3>
               <ol className="grid grid-cols-1 gap-4 sm:grid-cols-3 h-full">
                 {PURCHASE_PROCESS_STEPS.map((item) => (
                   <li

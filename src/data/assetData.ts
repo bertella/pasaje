@@ -52,6 +52,8 @@ export interface CarouselPhoto {
   needsRealPhoto?: boolean;
 }
 
+export const DOSSIER_PDF_PATH = '/dossier-edificio-bv-san-juan-600.pdf';
+
 export const ASSET_IMAGES = {
   fachada: '/images/edificio-en-bloque-venta-cordoba-bv-san-juan-600.webp',
   fachada480w:
@@ -59,15 +61,12 @@ export const ASSET_IMAGES = {
   fachadaOg: '/images/edificio-en-bloque-venta-cordoba-bv-san-juan-600-og.jpg',
   fachadaWidth: 896,
   fachadaHeight: 1200,
-  fachadaNeedsRealPhotoNote:
-    '[COMPLETAR: reemplazar imagen de fachada generada con IA por fotografía real del frente en Bv. San Juan 600]',
 } as const;
 
 export const ASSET_INFO = {
   developerName: 'GMAJ DESARROLLOS',
   address: 'Bv. San Juan 600',
   district: 'Centro de Córdoba Capital · Zona Tribunales',
-  barrio: '[COMPLETAR: barrio oficial / zona catastral exacta]',
   priceUsd: 'USD 307.000',
   monthlyIncome: '+$3.000.000',
   coveredArea: '360 m²',
@@ -79,8 +78,6 @@ export const ASSET_INFO = {
   expenses: '$60.000',
   phoneDisplay: '+54 9 351 204-2270',
   phoneHref: 'tel:+5493512042270',
-  email: '[COMPLETAR: email comercial de GMAJ Desarrollos]',
-  officeHours: '[COMPLETAR: días y horario de atención para visitas]',
 } as const;
 
 export const INVESTMENT_METRICS: InvestmentMetric[] = [
@@ -112,64 +109,6 @@ export const GENERAL_SPECS: Array<{label: string; value: string}> = [
   {label: 'Dominio', value: 'Escritura'},
   {label: 'Servicios', value: 'Completos'},
   {label: 'Expensas', value: '$60.000'},
-];
-
-export const TECHNICAL_SPEC_ROWS: TechnicalSpecRow[] = [
-  {
-    label: 'Modalidad de venta',
-    value: 'Edificio completo en bloque',
-    detail: 'Operación integral (no se vende ni alquila por unidad individual)',
-  },
-  {
-    label: 'Superficie cubierta total',
-    value: '360 m²',
-    detail: 'Distribuida entre planta baja comercial/oficinas y pisos 2 y 3',
-  },
-  {
-    label: 'Planta Baja',
-    value: '~100 m² cubiertos',
-    detail:
-      'Oficinas y local con 2 baños y 2 cocinas; actualmente alquilado a estudio jurídico',
-  },
-  {
-    label: 'Pisos 2 y 3 (Lofts)',
-    value: '4 lofts (~55 m² c/u)',
-    detail:
-      'Dos unidades por piso; combinan renta tradicional y piso 3 activo en Airbnb',
-  },
-  {
-    label: 'Terraza superior',
-    value: '120 m² propios',
-    detail: 'Quincho techado, asador, baño completo y espacio social',
-  },
-  {
-    label: 'Superficie de terreno / lote',
-    value: '[COMPLETAR: m² totales del terreno y medidas frente x fondo]',
-    detail: 'Dato catastral a confirmar en ficha técnica',
-    needsCompletion: true,
-  },
-  {
-    label: 'Cocheras',
-    value: '[COMPLETAR: cantidad de cocheras o indicar si no posee]',
-    detail: 'Disponibilidad dentro del edificio o convenio cercano',
-    needsCompletion: true,
-  },
-  {
-    label: 'Antigüedad y orientación',
-    value: '6 años · Noroeste',
-    detail: 'Estado de conservación moderno con escritura traslativa',
-  },
-  {
-    label: 'Servicios y expensas',
-    value: 'Todos los servicios · $60.000',
-    detail: 'Infraestructura completa sobre corredor céntrico',
-  },
-  {
-    label: 'Contratos y rentabilidad anual',
-    value: '[COMPLETAR: plazo de contratos vigentes y tasa de retorno neta %]',
-    detail: 'Renta mensual informada actualmente superior a $3.000.000',
-    needsCompletion: true,
-  },
 ];
 
 export const BUILDING_COMPOSITION: BuildingCompositionSummary[] = [
@@ -205,11 +144,11 @@ export const BUYER_PROFILES: BuyerProfile[] = [
       'Adquirí un edificio completo con ingresos mensuales superiores a $3.000.000 distribuidos entre oficinas comerciales en PB y 4 lofts en pisos 2 y 3, sin depender de un único inquilino.',
   },
   {
-    id: 'campo',
+    id: 'patrimonio',
     eyebrow: 'Resguardo en ladrillo urbano',
-    title: 'Gente de campo y familias',
+    title: 'Patrimonio familiar y renta diversificada',
     description:
-      'Dolarizá y diversificá patrimonio con este edificio en block en venta en Córdoba: ubicación consolidada en Bv. San Juan 600, escritura, expensas de $60.000 y cercanía a Ciudad Universitaria y Tribunales.',
+      'Dolarizá y diversificá patrimonio familiar con este edificio en block en venta en Córdoba: ubicación consolidada en Bv. San Juan 600, escritura, expensas de $60.000 y cercanía a Ciudad Universitaria y Tribunales.',
   },
   {
     id: 'empresas',
@@ -221,46 +160,39 @@ export const BUYER_PROFILES: BuyerProfile[] = [
 ];
 
 export const DOSSIER_INCLUDED_ITEMS: string[] = [
-  'Ficha técnica completa de los 360 m² cubiertos (oficinas en PB y 4 lofts) más 120 m² de terraza.',
-  'Detalle de ingresos actuales (+$3.000.000 mensuales) y composición de ocupación vigente.',
-  'Alternativas de pago y financiación directa evaluables con GMAJ Desarrollos.',
-  '[COMPLETAR: indicar si el dossier incluye planos municipales, detalle de impuestos/servicios y vencimiento de contratos]',
+  'Presentación comercial del activo y distribución de los 360 m² cubiertos (oficinas en PB y 4 lofts) más 120 m² de terraza.',
+  'Ingresos mensuales informados (+$3.000.000) e indicadores financieros orientativos de referencia.',
+  'Características constructivas, ubicación estratégica en Bv. San Juan 600 y condiciones generales de adquisición.',
 ];
 
 export const PURCHASE_PROCESS_STEPS: PurchaseStep[] = [
   {
     step: '01',
-    title: 'Solicitud del dossier técnico',
+    title: 'Explorá el activo con el dossier',
     description:
-      'Pedí el dossier desde el formulario o por WhatsApp para revisar superficies, composición de rentas y encaje para tu empresa o cartera.',
+      'Solicitá el dossier comercial para revisar la composición por niveles, características y ubicación en un documento claro y descargable.',
   },
   {
     step: '02',
-    title: 'Visita privada en Bv. San Juan 600',
+    title: 'Analizá números e indicadores',
     description:
-      'Recorremos la planta baja comercial, los 4 lofts en pisos 2 y 3 y la terraza con quincho junto a tu equipo técnico o asesor de confianza.',
+      'Evaluá los ingresos informados en operación, el valor integral del bloque y su encaje como inversión o sede propia.',
   },
   {
     step: '03',
-    title: 'Revisión documental y propuesta',
+    title: 'Coordiná una visita privada',
     description:
-      'Validamos escritura y condiciones de los contratos vigentes para avanzar con una oferta y esquema de financiación directa o pago contado [COMPLETAR: plazos de reserva y escrituración].',
+      'Agendá una recorrida presencial por planta baja, lofts y terraza en Bv. San Juan 600 junto a tu asesor o escribanía.',
   },
 ];
 
 export const FAQ_ITEMS: FaqItem[] = [
   {
-    id: 'que-es-edificio-en-bloque',
-    question: '¿Qué significa comprar un edificio en bloque en Córdoba?',
-    answer:
-      'Comprar en bloque implica adquirir la totalidad del edificio de Bv. San Juan 600 como un único activo inmobiliario: las oficinas en planta baja (~100 m²), los 4 lofts de pisos 2 y 3 (~55 m² cada uno) y la terraza de 120 m², manteniendo control total del inmueble y sus rentas.',
-  },
-  {
     id: 'bloque-vs-unidad',
     question:
-      '¿El edificio se vende en block o se alquilan / venden unidades sueltas?',
+      '¿El edificio se vende en bloque o se alquilan / venden unidades sueltas?',
     answer:
-      'La operación comprende exclusivamente la venta del edificio completo en bloque por USD 307.000. No está disponible para alquiler particular ni admite venta individual de lofts u oficinas.',
+      'La operación comprende exclusivamente la venta del edificio completo en bloque por USD 307.000: incluye las oficinas en planta baja (~100 m²), los 4 lofts de pisos 2 y 3 (~55 m² cada uno) y la terraza de 120 m². No está disponible para alquiler particular ni admite venta individual.',
   },
   {
     id: 'contenido-dossier',
@@ -279,13 +211,13 @@ export const FAQ_ITEMS: FaqItem[] = [
     question:
       '¿Es apto para inversión inmobiliaria con renta activa desde el inicio?',
     answer:
-      'Sí. El inmueble se encuentra en operación con una renta mensual informada superior a $3.000.000, combinando planta baja alquilada a un estudio jurídico, renta tradicional en lofts y piso 3 activo en Airbnb [COMPLETAR: fecha de vencimiento de contratos y porcentaje de renta neta anual].',
+      'Sí. El inmueble se encuentra en operación con una renta mensual informada superior a $3.000.000, combinando planta baja alquilada a un estudio jurídico, renta tradicional en lofts y piso 3 activo en Airbnb.',
   },
   {
     id: 'documentacion-legal',
     question: '¿Qué documentación se entrega al comprador?',
     answer:
-      'El edificio cuenta con escritura traslativa de dominio y todos los servicios instalados. Para avanzar con la operación se pone a disposición de escribanía la escritura y documentación vigente [COMPLETAR: detalle de planos aprobados, estado parcelario y libre deuda].',
+      'El edificio cuenta con escritura traslativa de dominio y todos los servicios instalados. Para avanzar con la operación se pone a disposición de escribanía la escritura y la documentación vigente del inmueble.',
   },
   {
     id: 'apto-sede-empresa',
@@ -596,11 +528,33 @@ export function buildPhotoSrcSet(photo: {
   return `${photo.src480w} 480w, ${photo.src} ${photo.width}w`;
 }
 
-export function getWhatsAppUrl(customMessage?: string): string {
+function getWhatsAppPhone(): string {
   const rawPhone = import.meta.env.VITE_WHATSAPP_NUMBER || '5493512042270';
-  const phone = rawPhone.replace(/\D/g, '') || '5493512042270';
+  return rawPhone.replace(/\D/g, '') || '5493512042270';
+}
+
+export function getWhatsAppUrl(customMessage?: string): string {
+  const phone = getWhatsAppPhone();
   const message =
     customMessage ||
-    'Hola GMAJ Desarrollos, quiero recibir el dossier y consultar por la compra del edificio completo en bloque en Bv. San Juan 600, Córdoba Capital (USD 307.000).';
+    'Hola GMAJ Desarrollos. Tengo algunas consultas sobre el edificio en venta de Bv. San Juan 600.';
   return `https://wa.me/${phone}?text=${encodeURIComponent(message)}`;
+}
+
+export function getWhatsAppContactUrl(): string {
+  return getWhatsAppUrl(
+    'Hola GMAJ Desarrollos. Tengo algunas consultas sobre el edificio en venta de Bv. San Juan 600.'
+  );
+}
+
+export function getWhatsAppVisitUrl(): string {
+  return getWhatsAppUrl(
+    'Hola GMAJ Desarrollos. Estoy interesado en conocer el edificio completo de Bv. San Juan 600 y quisiera coordinar una visita.'
+  );
+}
+
+export function getWhatsAppDossierFollowUpUrl(): string {
+  return getWhatsAppUrl(
+    'Hola GMAJ Desarrollos. Acabo de solicitar el dossier de inversión del edificio de Bv. San Juan 600 y quisiera continuar la consulta.'
+  );
 }
