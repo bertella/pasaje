@@ -60,7 +60,7 @@ export default function App() {
       <main>
         <HeroSection onOpenDossierModal={handleOpenDossierModal} />
         <PropertyCarousel />
-        <AssetOverviewSection onOpenDossierModal={handleOpenDossierModal} />
+        <AssetOverviewSection />
         <LocationMapSection />
         <FaqSection />
         <FinancingContactSection onOpenDossierModal={handleOpenDossierModal} />

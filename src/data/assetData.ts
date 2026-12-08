@@ -115,23 +115,23 @@ export const BUILDING_COMPOSITION: BuildingCompositionSummary[] = [
   {
     id: 'planta-baja',
     tag: 'Planta Baja · ~100 m²',
-    title: 'Oficinas y local comercial en planta baja',
+    title: 'Oficinas comerciales y local en planta baja',
     summary:
-      'Dos baños y dos cocinas con frente directo sobre Bv. San Juan. Actualmente alquilado a estudio jurídico y profesional.',
+      'Aproximadamente 100 m² destinados a actividad profesional y comercial, con frente directo sobre Bv. San Juan, dos baños y dos cocinas. Actualmente alquilado a un estudio jurídico y profesional.',
   },
   {
     id: 'lofts',
     tag: 'Pisos 2 y 3 · 4 unidades',
-    title: 'Dos lofts por piso (4 unidades en total)',
+    title: 'Cuatro departamentos tipo loft en Córdoba',
     summary:
-      'Cuatro lofts de ~55 m² cada uno, modernos y luminosos. Combinan renta residencial tradicional y piso 3 activo en Airbnb.',
+      'Dos unidades por piso, con aproximadamente 55 m² cada una. Ambientes modernos y luminosos, con posibilidades de explotación mediante alquiler residencial tradicional y alojamiento temporario.',
   },
   {
     id: 'terraza',
     tag: 'Terraza Superior · 120 m²',
-    title: 'Terraza propia y quincho equipado',
+    title: 'Terraza propia de 120 m² con quincho',
     summary:
-      'Remate exclusivo del edificio con quincho techado, asador, baño completo y espacio social privado.',
+      'Espacio exclusivo equipado con quincho techado, asador, baño completo y sector social.',
   },
 ];
 

@@ -1,21 +1,11 @@
-import {ArrowRight, CheckCircle2, FileText} from 'lucide-react';
 import {
   BUILDING_COMPOSITION,
   BUYER_PROFILES,
-  DOSSIER_INCLUDED_ITEMS,
   GENERAL_SPECS,
   INVESTMENT_METRICS,
-  PURCHASE_PROCESS_STEPS,
 } from '../data/assetData';
-import type {DossierOrigin} from './DossierModal';
 
-interface AssetOverviewSectionProps {
-  onOpenDossierModal: (origin: DossierOrigin) => void;
-}
-
-export function AssetOverviewSection({
-  onOpenDossierModal,
-}: AssetOverviewSectionProps) {
+export function AssetOverviewSection() {
   return (
     <section
       id="activo"
@@ -30,8 +20,14 @@ export function AssetOverviewSection({
             className="mt-2 font-display text-3xl font-bold tracking-tight text-[#141619] sm:text-4xl leading-[1.12]"
             style={{textWrap: 'balance'}}
           >
-            Venta de edificio de oficinas y lofts en Córdoba
+            Edificio de oficinas y departamentos en venta en Córdoba Capital
           </h2>
+          <p className="mt-3 max-w-3xl text-base leading-relaxed text-[#4B4F56] sm:text-[1.05rem]">
+            Edificio de uso mixto de 360 m² cubiertos, ubicado en la zona de
+            Tribunales de Córdoba Capital. Cuenta con oficinas comerciales en
+            planta baja, cuatro departamentos tipo loft distribuidos en los
+            pisos superiores y una terraza propia de 120 m².
+          </p>
         </div>
 
         <div className="mt-8 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
@@ -169,78 +165,6 @@ export function AssetOverviewSection({
                 </p>
               </article>
             ))}
-          </div>
-        </div>
-
-        <div
-          id="proceso-dossier"
-          className="mt-14 scroll-mt-24 border-t border-[#E2E0DA] pt-12"
-        >
-          <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
-            <div>
-              <p className="text-xs font-semibold tracking-[0.18em] uppercase text-[#C2451F]">
-                Dossier comercial de inversión
-              </p>
-              <h2
-                className="mt-2 font-display text-2xl font-bold tracking-tight text-[#141619] sm:text-3xl leading-[1.15]"
-                style={{textWrap: 'balance'}}
-              >
-                Qué incluye el dossier y cómo avanzar
-              </h2>
-            </div>
-
-            <button
-              type="button"
-              onClick={() => onOpenDossierModal('seccion_dossier')}
-              className="inline-flex items-center gap-2 self-start sm:self-auto rounded-lg bg-[#C2451F] px-5 py-3 text-sm font-semibold text-white transition-colors hover:bg-[#A93917] whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#C2451F]"
-            >
-              <FileText className="h-4 w-4" aria-hidden="true" />
-              <span>Solicitar dossier de inversión</span>
-              <ArrowRight className="h-4 w-4" aria-hidden="true" />
-            </button>
-          </div>
-
-          <div className="mt-6 grid grid-cols-1 gap-6 lg:grid-cols-12">
-            <div className="lg:col-span-5 rounded-xl border border-[#1E2229] bg-[#121417] p-6 sm:p-7 text-white">
-              <h3 className="font-display text-lg font-bold text-white">
-                Contenido del informe comercial (PDF)
-              </h3>
-              <ul className="mt-4 space-y-3 text-sm leading-relaxed text-[#D0D4DC]">
-                {DOSSIER_INCLUDED_ITEMS.map((item, idx) => (
-                  <li key={idx} className="flex items-start gap-2.5">
-                    <CheckCircle2
-                      className="mt-0.5 h-4 w-4 shrink-0 text-[#F09A7C]"
-                      aria-hidden="true"
-                    />
-                    <span>{item}</span>
-                  </li>
-                ))}
-              </ul>
-            </div>
-
-            <div className="lg:col-span-7">
-              <h3 className="sr-only">Recorrido de evaluación</h3>
-              <ol className="grid grid-cols-1 gap-4 sm:grid-cols-3 h-full">
-                {PURCHASE_PROCESS_STEPS.map((item) => (
-                  <li
-                    key={item.step}
-                    className="flex flex-col justify-between rounded-xl border border-[#E2E0DA] bg-[#FAF9F6] p-5"
-                  >
-                    <div>
-                      <span className="font-mono text-xs font-semibold tracking-[0.16em] text-[#C2451F]">
-                        PASO {item.step}
-                      </span>
-                      <h3 className="mt-2 font-display text-base font-bold text-[#141619]">
-                        {item.title}
-                      </h3>
-                      <p className="mt-2 text-xs leading-relaxed text-[#4B4F56]">
-                        {item.description}
-                      </p>
-                    </div>
-                  </li>
-                ))}
-              </ol>
-            </div>
           </div>
         </div>
       </div>

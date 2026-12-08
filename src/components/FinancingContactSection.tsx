@@ -149,12 +149,6 @@ export function FinancingContactSection({
               Preguntas
             </a>
             <a
-              href="#proceso-dossier"
-              className="hover:text-white transition-colors"
-            >
-              Dossier
-            </a>
-            <a
               href="/politica-de-privacidad/"
               className="hover:text-white transition-colors"
             >

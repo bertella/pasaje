@@ -9,7 +9,6 @@ const NAV_LINKS = [
   {href: '#activo', label: 'El Activo'},
   {href: '#ubicacion', label: 'Ubicación'},
   {href: '#preguntas-frecuentes', label: 'Preguntas'},
-  {href: '#proceso-dossier', label: 'Dossier'},
 ];
 
 export function Navbar() {
