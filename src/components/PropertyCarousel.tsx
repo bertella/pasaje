@@ -26,7 +26,9 @@ export function PropertyCarousel() {
 
   const trackRef = useRef<HTMLDivElement | null>(null);
   const scrollTimerRef = useRef<number | null>(null);
+  const thumbListRef = useRef<HTMLDivElement | null>(null);
   const thumbRefs = useRef<Array<HTMLButtonElement | null>>([]);
+  const hasMountedRef = useRef(false);
 
   const filteredPhotos: CarouselPhoto[] =
     category === 'todas'
@@ -122,12 +124,23 @@ export function PropertyCarousel() {
   }, [safeIndex]);
 
   useEffect(() => {
+    if (!hasMountedRef.current) {
+      hasMountedRef.current = true;
+      return;
+    }
+    const container = thumbListRef.current;
     const el = thumbRefs.current[safeIndex];
-    if (el) {
-      el.scrollIntoView({
+    if (container && el) {
+      const containerRect = container.getBoundingClientRect();
+      const elRect = el.getBoundingClientRect();
+      const targetLeft =
+        container.scrollLeft +
+        (elRect.left - containerRect.left) -
+        container.clientWidth / 2 +
+        elRect.width / 2;
+      container.scrollTo({
+        left: Math.max(0, targetLeft),
         behavior: 'smooth',
-        block: 'nearest',
-        inline: 'center',
       });
     }
   }, [safeIndex]);
@@ -317,6 +330,7 @@ export function PropertyCarousel() {
 
           <div className="border-t border-white/10 bg-[#121417] px-4 py-3">
             <div
+              ref={thumbListRef}
               className="flex gap-2.5 overflow-x-auto pb-1"
               role="listbox"
               aria-label="Miniaturas de la propiedad"

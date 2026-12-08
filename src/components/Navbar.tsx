@@ -1,7 +1,6 @@
 import {useEffect, useState} from 'react';
 import {Menu, MessageSquare, X} from 'lucide-react';
 import {getWhatsAppContactUrl} from '../data/assetData';
-import {trackEvent} from '../utils/analytics';
 import {BrandLogo} from './BrandLogo';
 
 const NAV_LINKS = [
@@ -61,7 +60,6 @@ export function Navbar() {
             href={getWhatsAppContactUrl()}
             target="_blank"
             rel="noopener noreferrer"
-            onClick={() => trackEvent('whatsapp_click', {origen: 'navbar'})}
             className="inline-flex items-center justify-center gap-2 rounded-lg bg-[#15803D] px-3 py-2 text-xs font-semibold tracking-wide text-white transition-colors duration-150 hover:bg-[#116932] sm:px-4 sm:py-2.5 whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#15803D]"
           >
             <MessageSquare className="h-3.5 w-3.5" aria-hidden="true" />

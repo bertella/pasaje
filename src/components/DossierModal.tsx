@@ -260,11 +260,6 @@ export function DossierModal({open, origin, onClose}: DossierModalProps) {
                       href={getWhatsAppDossierFollowUpUrl()}
                       target="_blank"
                       rel="noopener noreferrer"
-                      onClick={() =>
-                        trackEvent('whatsapp_click', {
-                          origen: 'confirmacion_modal',
-                        })
-                      }
                       className="inline-flex items-center justify-center gap-2 rounded-lg bg-[#15803D] px-4 py-3 text-xs font-semibold text-white transition-colors hover:bg-[#116932]"
                     >
                       <MessageCircle

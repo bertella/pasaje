@@ -1,7 +1,6 @@
 import {useState} from 'react';
 import {ArrowRight, FileText, MessageSquare} from 'lucide-react';
 import {ASSET_IMAGES, ASSET_INFO, getWhatsAppUrl} from '../data/assetData';
-import {trackEvent} from '../utils/analytics';
 import type {DossierOrigin} from './DossierModal';
 
 const HERO_FINANCING_WHATSAPP_MESSAGE =
@@ -143,7 +142,6 @@ export function HeroSection({onOpenDossierModal}: HeroSectionProps) {
               href={getWhatsAppUrl(HERO_FINANCING_WHATSAPP_MESSAGE)}
               target="_blank"
               rel="noopener noreferrer"
-              onClick={() => trackEvent('whatsapp_click', {origen: 'hero'})}
               className="inline-flex items-center justify-center gap-2 rounded-lg border border-white/35 bg-white/10 px-5 py-3.5 text-sm font-semibold text-white backdrop-blur-sm transition-colors duration-150 hover:border-[#F09A7C]/70 hover:bg-white/15 sm:text-[0.95rem] sm:whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
             >
               <MessageSquare className="h-4 w-4 shrink-0 text-[#F09A7C]" aria-hidden="true" />
