@@ -1,10 +1,12 @@
-import {useEffect, useRef, useState} from 'react';
+import {useCallback, useEffect, useRef, useState} from 'react';
 import {
+  AlertCircle,
   ArrowUpRight,
   Calendar,
   CheckCircle2,
   Download,
   FileText,
+  Loader2,
   MessageCircle,
   X,
 } from 'lucide-react';
@@ -13,7 +15,24 @@ import {
   getWhatsAppDossierFollowUpUrl,
   getWhatsAppVisitUrl,
 } from '../data/assetData';
+import {
+  createSubmissionId,
+  submitLeadToGoogleSheets,
+} from '../services/leadSubmission';
 import {trackEvent} from '../utils/analytics';
+
+const DOSSIER_DOWNLOAD_FILENAME = 'Dossier-Edificio-Bv-San-Juan-600.pdf';
+
+function triggerDossierDownload(): void {
+  const link = document.createElement('a');
+  link.href = DOSSIER_PDF_PATH;
+  link.download = DOSSIER_DOWNLOAD_FILENAME;
+  link.rel = 'noopener noreferrer';
+  link.className = 'hidden';
+  document.body.appendChild(link);
+  link.click();
+  document.body.removeChild(link);
+}
 
 export type DossierOrigin = 'hero' | 'seccion_dossier' | 'seccion_contacto';
 
@@ -32,9 +51,20 @@ export function DossierModal({open, origin, onClose}: DossierModalProps) {
     whatsapp?: string;
     email?: string;
   }>({});
+  const [isSubmitting, setIsSubmitting] = useState(false);
+  const [submitError, setSubmitError] = useState<string | null>(null);
   const [submitted, setSubmitted] = useState(false);
 
   const nameInputRef = useRef<HTMLInputElement | null>(null);
+  const submittingRef = useRef(false);
+  const submissionIdRef = useRef<string | null>(null);
+
+  const handleCloseAndReset = useCallback(() => {
+    if (submittingRef.current) return;
+    setErrors({});
+    setSubmitError(null);
+    onClose();
+  }, [onClose]);
 
   useEffect(() => {
     if (!open) return;
@@ -47,7 +77,7 @@ export function DossierModal({open, origin, onClose}: DossierModalProps) {
     }, 60);
 
     const onKeyDown = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') onClose();
+      if (e.key === 'Escape') handleCloseAndReset();
     };
     window.addEventListener('keydown', onKeyDown);
 
@@ -56,7 +86,7 @@ export function DossierModal({open, origin, onClose}: DossierModalProps) {
       document.body.style.overflow = previousOverflow;
       window.removeEventListener('keydown', onKeyDown);
     };
-  }, [open, onClose]);
+  }, [open, handleCloseAndReset]);
 
   if (!open) return null;
 
@@ -74,7 +104,7 @@ export function DossierModal({open, origin, onClose}: DossierModalProps) {
     if (cleanName.length < 2) {
       nextErrors.nombre = 'Ingresá tu nombre o empresa.';
     }
-    if (digitsWhatsapp.length < 8) {
+    if (digitsWhatsapp.length < 8 || digitsWhatsapp.length > 20) {
       nextErrors.whatsapp =
         'Ingresá un número de WhatsApp válido (con código de área).';
     }
@@ -86,17 +116,45 @@ export function DossierModal({open, origin, onClose}: DossierModalProps) {
     return Object.keys(nextErrors).length === 0;
   };
 
-  const handleSubmit = (e: React.FormEvent<HTMLFormElement>) => {
+  const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
+    if (submittingRef.current) return;
     if (!validate()) return;
 
-    trackEvent('dossier_request_submit', {origen: origin});
-    setSubmitted(true);
-  };
+    if (!submissionIdRef.current) {
+      submissionIdRef.current = createSubmissionId();
+    }
 
-  const handleCloseAndReset = () => {
-    setErrors({});
-    onClose();
+    submittingRef.current = true;
+    setIsSubmitting(true);
+    setSubmitError(null);
+
+    try {
+      const result = await submitLeadToGoogleSheets({
+        nombre,
+        whatsapp,
+        email,
+        submissionId: submissionIdRef.current,
+      });
+
+      if (!result.ok) {
+        setSubmitError(result.error);
+        return;
+      }
+
+      submissionIdRef.current = null;
+      trackEvent('dossier_request_submit', {origen: origin});
+      triggerDossierDownload();
+      trackEvent('dossier_download', {origen: 'registro_automatico'});
+      setSubmitted(true);
+    } catch {
+      setSubmitError(
+        'Ocurrió un problema inesperado al enviar tu solicitud. Por favor, intentá nuevamente.'
+      );
+    } finally {
+      submittingRef.current = false;
+      setIsSubmitting(false);
+    }
   };
 
   return (
@@ -129,8 +187,9 @@ export function DossierModal({open, origin, onClose}: DossierModalProps) {
           <button
             type="button"
             onClick={handleCloseAndReset}
+            disabled={isSubmitting}
             aria-label="Cerrar ventana"
-            className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border border-white/15 text-white/80 transition-colors hover:border-[#C2451F] hover:text-white cursor-pointer"
+            className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border border-white/15 text-white/80 transition-colors hover:border-[#C2451F] hover:text-white cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed"
           >
             <X className="h-4 w-4" />
           </button>
@@ -243,14 +302,18 @@ export function DossierModal({open, origin, onClose}: DossierModalProps) {
                   type="text"
                   autoComplete="name"
                   required
+                  maxLength={150}
+                  disabled={isSubmitting}
                   value={nombre}
                   onChange={(e) => {
                     setNombre(e.target.value);
+                    submissionIdRef.current = null;
+                    if (submitError) setSubmitError(null);
                     if (errors.nombre)
                       setErrors((prev) => ({...prev, nombre: undefined}));
                   }}
                   placeholder="Ej. Martín Echeverría"
-                  className={`mt-1.5 w-full rounded-lg border bg-[#1A1D22] px-4 py-2.5 text-sm text-white placeholder-[#6B707A] focus:outline-none ${
+                  className={`mt-1.5 w-full rounded-lg border bg-[#1A1D22] px-4 py-2.5 text-sm text-white placeholder-[#6B707A] focus:outline-none disabled:opacity-60 ${
                     errors.nombre
                       ? 'border-[#F09A7C] focus:border-[#F09A7C]'
                       : 'border-white/15 focus:border-[#C2451F]'
@@ -276,14 +339,18 @@ export function DossierModal({open, origin, onClose}: DossierModalProps) {
                   type="tel"
                   autoComplete="tel"
                   required
+                  maxLength={30}
+                  disabled={isSubmitting}
                   value={whatsapp}
                   onChange={(e) => {
                     setWhatsapp(e.target.value);
+                    submissionIdRef.current = null;
+                    if (submitError) setSubmitError(null);
                     if (errors.whatsapp)
                       setErrors((prev) => ({...prev, whatsapp: undefined}));
                   }}
                   placeholder="Ej. +54 9 351 555-1234"
-                  className={`mt-1.5 w-full rounded-lg border bg-[#1A1D22] px-4 py-2.5 text-sm text-white placeholder-[#6B707A] focus:outline-none ${
+                  className={`mt-1.5 w-full rounded-lg border bg-[#1A1D22] px-4 py-2.5 text-sm text-white placeholder-[#6B707A] focus:outline-none disabled:opacity-60 ${
                     errors.whatsapp
                       ? 'border-[#F09A7C] focus:border-[#F09A7C]'
                       : 'border-white/15 focus:border-[#C2451F]'
@@ -308,14 +375,18 @@ export function DossierModal({open, origin, onClose}: DossierModalProps) {
                   name="email"
                   type="email"
                   autoComplete="email"
+                  maxLength={254}
+                  disabled={isSubmitting}
                   value={email}
                   onChange={(e) => {
                     setEmail(e.target.value);
+                    submissionIdRef.current = null;
+                    if (submitError) setSubmitError(null);
                     if (errors.email)
                       setErrors((prev) => ({...prev, email: undefined}));
                   }}
                   placeholder="Ej. nombre@empresa.com"
-                  className={`mt-1.5 w-full rounded-lg border bg-[#1A1D22] px-4 py-2.5 text-sm text-white placeholder-[#6B707A] focus:outline-none ${
+                  className={`mt-1.5 w-full rounded-lg border bg-[#1A1D22] px-4 py-2.5 text-sm text-white placeholder-[#6B707A] focus:outline-none disabled:opacity-60 ${
                     errors.email
                       ? 'border-[#F09A7C] focus:border-[#F09A7C]'
                       : 'border-white/15 focus:border-[#C2451F]'
@@ -328,12 +399,43 @@ export function DossierModal({open, origin, onClose}: DossierModalProps) {
                 )}
               </div>
 
+              {submitError && (
+                <div
+                  role="alert"
+                  className="flex items-start gap-2.5 rounded-lg border border-[#F09A7C]/45 bg-[#C2451F]/15 px-3.5 py-3 text-xs leading-relaxed text-[#F09A7C]"
+                >
+                  <AlertCircle
+                    className="mt-0.5 h-4 w-4 shrink-0"
+                    aria-hidden="true"
+                  />
+                  <span>{submitError}</span>
+                </div>
+              )}
+
               <button
                 type="submit"
-                className="inline-flex w-full items-center justify-center gap-2 rounded-lg bg-[#C2451F] px-6 py-3.5 text-sm font-semibold text-white transition-colors duration-150 hover:bg-[#A93917] cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#C2451F]"
+                disabled={isSubmitting}
+                aria-busy={isSubmitting}
+                className="inline-flex w-full items-center justify-center gap-2 rounded-lg bg-[#C2451F] px-6 py-3.5 text-sm font-semibold text-white transition-colors duration-150 hover:bg-[#A93917] cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#C2451F] disabled:opacity-70 disabled:cursor-not-allowed"
               >
-                <FileText className="h-4 w-4" aria-hidden="true" />
-                <span>Acceder al dossier de inversión</span>
+                {isSubmitting ? (
+                  <>
+                    <Loader2
+                      className="h-4 w-4 animate-spin"
+                      aria-hidden="true"
+                    />
+                    <span>Registrando solicitud...</span>
+                  </>
+                ) : (
+                  <>
+                    <FileText className="h-4 w-4" aria-hidden="true" />
+                    <span>
+                      {submitError
+                        ? 'Reintentar y acceder al dossier'
+                        : 'Acceder al dossier de inversión'}
+                    </span>
+                  </>
+                )}
               </button>
 
               <p className="text-[11px] leading-relaxed text-[#9BA0AA]">
